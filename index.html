@@ -5,7 +5,8 @@
   <meta charset="UTF-8" />
   <!-- 반응형 뷰포트 설정 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Suhan Sung — AI · Computer Vision · Physical AI</title>
+  <title data-en="Suhan Sung — AI · Computer Vision · Physical AI">성수한 Suhan Sung — AI · 컴퓨터 비전 · 피지컬 AI</title>
+  <meta name="description" content="성수한(Suhan Sung)의 포트폴리오. 컴퓨터 비전, 피지컬 AI, 헬스케어 AI 프로젝트와 수상 기록." />
 
   <!-- 파비콘 (사이트 대표 이미지) -->
   <link rel="icon" type="image/svg+xml" href="Img/favicon.svg?v=20260823-attentif" />
@@ -13,10 +14,14 @@
   <link rel="apple-touch-icon" href="Img/apple-touch-icon.png?v=20260823-attentif" />
 
   <!-- 링크 공유 미리보기 (Open Graph) -->
-  <meta property="og:title" content="Suhan Sung — AI · Computer Vision · Physical AI" />
-  <meta property="og:description" content="Computer Vision, Physical AI, medical AI systems and selected work by Suhan Sung." />
+  <meta property="og:title" content="성수한 Suhan Sung — AI · Computer Vision · Physical AI" />
+  <meta property="og:description" content="컴퓨터 비전, 피지컬 AI, 헬스케어 AI 프로젝트와 수상 기록 · Projects and awards in computer vision, physical AI and health AI." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://jamessung644.github.io/mypage/Img/og-image.png" />
+  <meta property="og:url" content="https://jamessung644.github.io/mypage/" />
+  <meta property="og:image" content="https://jamessung644.github.io/mypage/Img/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <!-- Google Fonts: 메인 폰트 -->
   <link
@@ -25,67 +30,42 @@
   <!-- Font Awesome: 아이콘 라이브러리 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <!-- 외부 CSS 파일 연결 -->
-  <link rel="stylesheet" href="style.css?v=4" />
-  <link rel="stylesheet" href="redesign.css?v=20260823-1915" />
+  <link rel="stylesheet" href="style.css?v=20261220" />
+  <link rel="stylesheet" href="redesign.css?v=20261220" />
 </head>
 
 <body class="portfolio-redesign">
 
-  <div class="site-loader" id="siteLoader" role="status" aria-label="포트폴리오 불러오는 중">
+  <div class="site-loader" id="siteLoader" role="status" aria-label="포트폴리오 불러오는 중" data-en-aria-label="Loading portfolio">
     <img src="Img/bloub-squircle-excite-rouge-anime.svg" width="160" height="160" alt="" />
-    <span>SUHAN SUNG · PORTFOLIO 2026</span>
+    <span>SUHAN SUNG</span>
   </div>
 
   <!-- ========== HEADER / NAVIGATION ========== -->
   <header class="header" id="header">
-    <nav class="nav container">
-      <!-- 로고 영역 -->
-      <a href="#home" class="nav__logo">
+    <nav class="nav container" aria-label="주요 메뉴" data-en-aria-label="Main menu">
+      <a href="#home" class="nav__logo" aria-label="처음으로" data-en-aria-label="Back to start">
         <span class="nav__logo-bracket">SS/</span>26
       </a>
 
-      <!-- 네비게이션 메뉴 (5개) -->
       <ul class="nav__menu" id="navMenu">
-        <li class="nav__item">
-          <a href="#home" class="nav__link active" data-section="home">
-            <i class="fa-solid fa-house"></i> Home
-          </a>
-        </li>
-        <li class="nav__item">
-          <a href="#about" class="nav__link" data-section="about">
-            <i class="fa-solid fa-user"></i> About
-          </a>
-        </li>
-        <li class="nav__item">
-          <a href="#skills" class="nav__link" data-section="skills">
-            <i class="fa-solid fa-code"></i> Skills
-          </a>
-        </li>
-        <li class="nav__item">
-          <a href="#projects" class="nav__link" data-section="projects">
-            <i class="fa-solid fa-diagram-project"></i> Projects
-          </a>
-        </li>
-        <li class="nav__item">
-          <a href="#photo" class="nav__link" data-section="photo">
-            <i class="fa-solid fa-images"></i> Photo
-          </a>
-        </li>
-        <li class="nav__item">
-          <a href="#contact" class="nav__link" data-section="contact">
-            <i class="fa-solid fa-envelope"></i> Contact
-          </a>
-        </li>
+        <li class="nav__item"><a href="#home" class="nav__link active" data-section="home"><span class="lang-ko">홈</span><span class="lang-en">Home</span></a></li>
+        <li class="nav__item"><a href="#about" class="nav__link" data-section="about"><span class="lang-ko">소개</span><span class="lang-en">About</span></a></li>
+        <li class="nav__item"><a href="#skills" class="nav__link" data-section="skills"><span class="lang-ko">기술</span><span class="lang-en">Skills</span></a></li>
+        <li class="nav__item"><a href="#projects" class="nav__link" data-section="projects"><span class="lang-ko">프로젝트</span><span class="lang-en">Projects</span></a></li>
+        <li class="nav__item"><a href="#awards" class="nav__link" data-section="awards"><span class="lang-ko">수상</span><span class="lang-en">Awards</span></a></li>
+        <li class="nav__item"><a href="#photo" class="nav__link" data-section="photo"><span class="lang-ko">사진</span><span class="lang-en">Photos</span></a></li>
+        <li class="nav__item"><a href="#contact" class="nav__link" data-section="contact"><span class="lang-ko">연락처</span><span class="lang-en">Contact</span></a></li>
       </ul>
 
       <!-- 모바일 햄버거 버튼 & 언어 선택버튼 그룹 -->
       <div class="nav__actions">
         <div class="lang-switch">
-          <button class="lang-btn active" id="btnLangKo">KO</button>
-          <span class="lang-divider">|</span>
-          <button class="lang-btn" id="btnLangEn">EN</button>
+          <button type="button" class="lang-btn active" id="btnLangKo" aria-label="한국어" lang="ko">KO</button>
+          <span class="lang-divider" aria-hidden="true">|</span>
+          <button type="button" class="lang-btn" id="btnLangEn" aria-label="English" lang="en">EN</button>
         </div>
-        <button class="nav__toggle" id="navToggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navMenu">
+        <button type="button" class="nav__toggle" id="navToggle" aria-label="메뉴 열기" data-en-aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
           <span class="nav__toggle-bar"></span>
           <span class="nav__toggle-bar"></span>
           <span class="nav__toggle-bar"></span>
@@ -97,69 +77,37 @@
   <!-- ========== MAIN CONTENT ========== -->
   <main>
 
-    <!-- ===== SECTION 1: HERO ===== -->
+    <!-- ===== HERO ===== -->
     <section class="hero" id="home">
-      <!-- 배경 파티클 컨테이너 -->
-      <div class="hero__particles" id="particles"></div>
-
       <div class="hero__content container">
         <div class="hero__text">
-          <!-- 타이핑 애니메이션 인트로 -->
-          <p class="hero__greeting">
-            <span class="lang-ko">안녕하세요, 저는</span>
-            <span class="lang-en">Hello, I'm</span>
-          </p>
+          <p class="hero__greeting"><span class="lang-ko">안녕하세요, 성수한입니다</span><span class="lang-en">Hi, I’m Suhan Sung</span></p>
           <h1 class="hero__title">
             <span class="hero__name lang-ko">물리적인 세계를<br />이해하는 AI를<br />만듭니다.</span>
             <span class="hero__name lang-en">I build AI that understands<br />the physical world.</span>
           </h1>
-          <!-- 타이핑 효과 텍스트 -->
-          <h2 class="hero__subtitle lang-ko" aria-label="관심 분야">
-            <span class="typing-prefix">저는 </span>
-            <span class="typing-text" id="typingTextKo"></span>
-            <span class="typing-cursor">|</span>
-            <span> 에 관심 많아요</span>
-          </h2>
-          <h2 class="hero__subtitle lang-en">
-            <span class="typing-prefix">I'm Into </span>
-            <span class="typing-text" id="typingTextEn"></span>
-            <span class="typing-cursor">|</span>
-          </h2>
-          <p class="hero__description">
-            <span class="lang-ko">
-              성수한 · 강원대학교 AI융합학과<br />
-              Computer Vision과 Physical AI를 실제 문제에 연결합니다.
-            </span>
-            <span class="lang-en">
-              Suhan Sung · AI Convergence at Kangwon National University<br />
-              Connecting Computer Vision and Physical AI to real problems.
-            </span>
+          <p class="hero__subtitle lang-ko">
+            요즘 관심사: <span class="typing-text" id="typingTextKo"></span><span class="typing-cursor" aria-hidden="true">|</span>
           </p>
+          <p class="hero__subtitle lang-en">
+            Currently into <span class="typing-text" id="typingTextEn"></span><span class="typing-cursor" aria-hidden="true">|</span>
+          </p>
+          <p class="hero__description"><span class="lang-ko">강원대학교 AI융합학과 · 대만 국립중앙대학교 교환학생</span><span class="lang-en">AI Convergence, Kangwon National University · Exchange student at National Central University, Taiwan</span></p>
 
-          <!-- CTA 버튼 그룹 -->
           <div class="hero__buttons">
-            <a href="#projects" class="btn btn--primary">
-              <i class="fa-solid fa-rocket"></i>
-              <span class="lang-ko">프로젝트 보기</span>
-              <span class="lang-en">View Projects</span>
-            </a>
-            <a href="#contact" class="btn btn--outline">
-              <i class="fa-solid fa-paper-plane"></i>
-              <span class="lang-ko">연락하기</span>
-              <span class="lang-en">Contact Me</span>
-            </a>
+            <a href="#projects" class="btn btn--primary"><span class="lang-ko">프로젝트 보기</span><span class="lang-en">View projects</span></a>
+            <a href="#contact" class="btn btn--outline"><span class="lang-ko">연락하기</span><span class="lang-en">Contact me</span></a>
           </div>
 
-          <!-- 소셜 링크 -->
           <div class="hero__social">
-            <a href="https://github.com/jamessung644" class="social__link" target="_blank" aria-label="GitHub">
-              <i class="fa-brands fa-github"></i>
+            <a href="https://github.com/jamessung644" class="social__link" target="_blank" rel="noreferrer" aria-label="GitHub">
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
             </a>
-            <a href="https://www.instagram.com/hspgamjt/" class="social__link" target="_blank" aria-label="Instagram">
-              <i class="fa-brands fa-instagram"></i>
+            <a href="https://www.instagram.com/hspgamjt/" class="social__link" target="_blank" rel="noreferrer" aria-label="Instagram">
+              <i class="fa-brands fa-instagram" aria-hidden="true"></i>
             </a>
-            <a href="mailto:jamessung65@naver.com" class="social__link" aria-label="Email">
-              <i class="fa-solid fa-envelope"></i>
+            <a href="mailto:jamessung65@naver.com" class="social__link" aria-label="이메일" data-en-aria-label="Email">
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
             </a>
           </div>
         </div>
@@ -168,76 +116,62 @@
         <div class="hero__visual">
           <div class="bloub" id="heroBloub">
             <img class="bloub__asset" data-original-bloub src="Img/bloub-squircle-excite-rouge-anime.svg"
-              alt="신나게 움직이는 빨간 Bloub 캐릭터" width="500" height="500" />
-            <span class="bloub__note">CURIOUS BY DEFAULT</span>
+              alt="신나게 움직이는 빨간 Bloub 캐릭터" data-en-alt="Bloub, a lively red character" width="500" height="500" />
           </div>
         </div>
       </div>
 
-      <!-- 스크롤 다운 인디케이터 -->
       <div class="hero__scroll">
-        <a href="#about">
-          <span class="scroll-text">Scroll</span>
-          <div class="scroll-arrow">
-            <i class="fa-solid fa-chevron-down"></i>
-          </div>
+        <a href="#about" aria-label="소개로 이동" data-en-aria-label="Go to About">
+          <div class="scroll-arrow"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></div>
         </a>
       </div>
     </section>
 
-    <!-- ===== SECTION 2: ABOUT ===== -->
+    <!-- ===== ABOUT ===== -->
     <section class="about section" id="about">
       <div class="container">
-        <!-- 섹션 헤더 -->
         <div class="section__header reveal">
-          <span class="section__tag">Who I Am</span>
-          <h2 class="section__title">About Me</h2>
-          <p class="section__subtitle" style="font-style: italic;">
-            <span class="lang-ko">"Pressure is a Privilege"</span>
-            <span class="lang-en">"Pressure is a Privilege"</span>
-          </p>
+          <h2 class="section__title"><span class="lang-ko">소개</span><span class="lang-en">About</span></h2>
+          <p class="section__subtitle" lang="en"><em>“Pressure is a Privilege”</em></p>
         </div>
 
         <div class="about__grid">
-          <!-- 왼쪽: 정보 카드 -->
+          <!-- 왼쪽: 학력 / 연구·경험 -->
           <div class="about__info reveal">
             <div class="info-card">
-              <div class="info-card__header">
-                <i class="fa-solid fa-id-card"></i>
-                <h3>
-                  <span class="lang-ko">기본 정보</span>
-                  <span class="lang-en">Basic Info</span>
-                </h3>
-              </div>
-              <ul class="info-list">
-                <li class="info-list__item">
-                  <span class="info-list__label"><i class="fa-solid fa-user"></i> <span class="lang-ko">이름</span><span
-                      class="lang-en">Name</span></span>
-                  <span class="info-list__value">
-                    <span class="lang-ko">Suhan Sung (성수한)</span>
-                    <span class="lang-en">Suhan Sung</span>
-                  </span>
+              <h3 class="info-card__title"><span class="lang-ko">학력</span><span class="lang-en">Education</span></h3>
+              <ul class="timeline">
+                <li class="timeline__item">
+                  <span class="timeline__date"><span class="lang-ko">2026년 2학기</span><span class="lang-en">Fall 2026</span></span>
+                  <strong><span class="lang-ko">대만 국립중앙대학교</span><span class="lang-en">National Central University, Taiwan</span></strong>
+                  <span><span class="lang-ko">컴퓨터공학과(CSIE) 교환학생</span><span class="lang-en">Exchange student, Computer Science and Information Engineering</span></span>
                 </li>
-                <li class="info-list__item">
-                  <span class="info-list__label"><i class="fa-solid fa-graduation-cap"></i> <span
-                      class="lang-ko">학교</span><span class="lang-en">University</span></span>
-                  <span class="info-list__value">
-                    <span class="lang-ko">강원대학교</span>
-                    <span class="lang-en">Kangwon National Univ.</span>
-                  </span>
+                <li class="timeline__item">
+                  <span class="timeline__date"><span class="lang-ko">2023.03 – 현재</span><span class="lang-en">Mar 2023 – present</span></span>
+                  <strong><span class="lang-ko">강원대학교</span><span class="lang-en">Kangwon National University</span></strong>
+                  <span><span class="lang-ko">AI융합학과 학사과정</span><span class="lang-en">B.S. in AI Convergence</span></span>
                 </li>
-                <li class="info-list__item">
-                  <span class="info-list__label"><i class="fa-solid fa-book"></i> <span class="lang-ko">학과</span><span
-                      class="lang-en">Major</span></span>
-                  <span class="info-list__value">
-                    <span class="lang-ko">AI융합학과 학사과정</span>
-                    <span class="lang-en">AI Convergence, Bachelor's</span>
-                  </span>
+              </ul>
+            </div>
+
+            <div class="info-card">
+              <h3 class="info-card__title"><span class="lang-ko">연구 · 경험</span><span class="lang-en">Research & experience</span></h3>
+              <ul class="timeline">
+                <li class="timeline__item">
+                  <span class="timeline__date"><span class="lang-ko">2026.10</span><span class="lang-en">Oct 2026</span></span>
+                  <strong><span class="lang-ko">무릎 MRI 이상 소견 분류 실험</span><span class="lang-en">Knee MRI abnormality classification</span></strong>
+                  <span><span class="lang-ko">DINOv2 특징으로 다중 라벨을 분류하고, 데이터 분할과 라벨 품질이 평가에 주는 영향을 살폈습니다.</span><span class="lang-en">Multi-label classification on DINOv2 features, examining how data splits and label quality affect evaluation.</span></span>
                 </li>
-                <li class="info-list__item">
-                  <span class="info-list__label"><i class="fa-solid fa-envelope"></i> <span
-                      class="lang-ko">이메일</span><span class="lang-en">Email</span></span>
-                  <span class="info-list__value">jamessung65@naver.com</span>
+                <li class="timeline__item">
+                  <span class="timeline__date"><span class="lang-ko">2026.06 – 07</span><span class="lang-en">Jun – Jul 2026</span></span>
+                  <strong><span class="lang-ko">IIDALAB · LeRobot 로봇 조작 실험</span><span class="lang-en">IIDALAB · Robot manipulation with LeRobot</span></strong>
+                  <span><span class="lang-ko">SO101 원격조작 환경을 구성하고 LeIsaac 시뮬레이션을 연동해 GR00T를 파인튜닝했습니다.</span><span class="lang-en">Set up SO101 teleoperation, connected the LeIsaac simulator and fine-tuned GR00T.</span></span>
+                </li>
+                <li class="timeline__item">
+                  <span class="timeline__date"><span class="lang-ko">2026.05 – 06</span><span class="lang-en">May – Jun 2026</span></span>
+                  <strong><span class="lang-ko">마이다손 · AI/SW 창업인턴십</span><span class="lang-en">AI/SW startup internship</span></strong>
+                  <span><span class="lang-ko">6주 동안 의료 마이데이터 시장을 조사했습니다.</span><span class="lang-en">Six weeks researching the medical MyData market.</span></span>
                 </li>
               </ul>
             </div>
@@ -245,1042 +179,541 @@
 
           <!-- 오른쪽: 소개 텍스트 + 관심사 -->
           <div class="about__content reveal">
-            <h3 class="about__name">
-              <span class="lang-ko">성수한</span>
-              <span class="lang-en">Suhan Sung</span>
-            </h3>
-            <!-- 한국어 -->
             <p class="about__bio lang-ko">
-              강원대학교 AI융합학과에 재학 중이며, <strong>Computer Vision</strong> 과 <strong>Physical AI</strong> 에 관심이 많습니다.
+              강원대학교 AI융합학과에서 <strong>컴퓨터 비전</strong>과 <strong>피지컬 AI</strong>를 공부합니다.
+              카메라로 상황을 읽는 모델에서 시작해, 로봇이 그 정보를 보고 직접 움직이는 시스템까지 만들고 있습니다.
             </p>
             <p class="about__bio lang-ko">
-              드론 시스템과 컴퓨터 비전을 결합한 프로젝트로 캡스톤 디자인 <strong>대상</strong> 을 수상하였으며,
-              한국관광공사 해커톤 <strong>1위</strong> 를 달성하며 실전 역량을 키워왔습니다.
-              또한 마이크로소프트 코리아에서 개최한 <strong>'2023 초광역 GPT-AI 활용 창업경진대회'</strong> 에서 <strong>챌린지상</strong> 을 수상하였습니다.
+              혼잡한 곳을 찾는 드론, 약봉투를 읽어 주는 복약 서비스, 말로 시키는 로봇팔을 팀과 함께 만들었고,
+              2023년부터 교내외 대회에서 <strong>13번 수상</strong>했습니다.
             </p>
-            <p class="about__bio lang-ko">
-              시각장애인의 독립 보행을 위협하는 점자블록 노후·파손 문제를 해결하기 위해 <strong>YOLOv8s 기반 파손 자동 탐지 플랫폼</strong> 을 개발 완료하였습니다.
-              또한 약봉투 사진 한 장에서 <strong>OCR과 RAG</strong> 를 결합해 약·음식·영양제 상호작용을 분석하는 AI 서비스 <strong>PilloSuffer</strong> 를 개발하여,
-              다제복용률이 OECD 최고 수준인 강원도 고령 인구의 복약 안전을 지원하고자 합니다.
-              이 프로젝트로 <strong>2026 X+AI·SW 융합프로젝트 경진대회</strong> 에서 <strong>우수상</strong> 을 수상하였습니다.
+            <p class="about__bio lang-en">
+              I study <strong>computer vision</strong> and <strong>physical AI</strong> in the AI Convergence program at
+              Kangwon National University. I started with models that read a scene from a camera and now also build
+              systems that let robots act on what they see.
+            </p>
+            <p class="about__bio lang-en">
+              With my teams I have built a drone that finds crowded areas, a service that reads prescription bags, and a
+              robot arm that follows spoken commands. Since 2023, our work has won <strong>13 awards</strong>.
             </p>
 
-            <!-- English -->
-            <p class="about__bio lang-en">
-              I am a student majoring in AI Convergence at Kangwon National University, with a strong interest in
-              <strong>Computer Vision</strong> and <strong>Physical AI</strong>.
-            </p>
-            <p class="about__bio lang-en">
-              I won the <strong>Grand Prize</strong> in Capstone Design with a project combining drone systems and
-              computer vision, and placed <strong>1st</strong> in the Korea Tourism Organization (KTO) Hackathon to
-              develop hands-on expertise. Additionally, I received the <strong>Challenge Award</strong> at the
-              '2023 GPT-AI Startup Competition' hosted by Microsoft Korea.
-            </p>
-            <p class="about__bio lang-en">
-              I built a <strong>YOLOv8s-based damage detection platform</strong> to tackle the
-              deterioration of tactile paving blocks that threatens the independent mobility of visually impaired
-              pedestrians. I also developed <strong>PilloSuffer</strong>, an AI service that combines <strong>OCR and
-              RAG</strong> to analyze drug–food–supplement interactions from a single photo of a medication envelope,
-              aimed at supporting medication safety for the elderly in Gangwon Province — where polypharmacy rates
-              rank highest among OECD countries. This project won the <strong>Excellence Award</strong> at the
-              <strong>2026 X+AI·SW Convergence Project Competition</strong>.
-            </p>
-
-            <!-- 관심 분야 태그 -->
             <div class="about__interests">
-              <h4>
-                <span class="lang-ko">관심 분야</span>
-                <span class="lang-en">Interests</span>
-              </h4>
+              <h3><span class="lang-ko">관심 분야</span><span class="lang-en">Interests</span></h3>
               <div class="interest-tags">
-                <span class="interest-tag">
-                  <i class="fa-solid fa-brain"></i>
-                  <span class="lang-ko">AI/머신러닝</span>
-                  <span class="lang-en">AI / Machine Learning</span>
-                </span>
-                <span class="interest-tag">
-                  <i class="fa-solid fa-eye"></i>
-                  <span class="lang-ko">컴퓨터 비전</span>
-                  <span class="lang-en">Computer Vision</span>
-                </span>
-                <span class="interest-tag">
-                  <i class="fa-solid fa-globe"></i>
-                  <span class="lang-ko">웹 개발</span>
-                  <span class="lang-en">Web Development</span>
-                </span>
-                <span class="interest-tag">
-                  <i class="fa-solid fa-robot"></i>
-                  <span class="lang-ko">로보틱스</span>
-                  <span class="lang-en">Robotics</span>
-                </span>
-                <span class="interest-tag">
-                  <i class="fa-solid fa-leaf"></i>
-                  <span class="lang-ko">환경 지속가능성</span>
-                  <span class="lang-en">Sustainability</span>
-                </span>
+                <span class="interest-tag"><i class="fa-solid fa-brain" aria-hidden="true"></i><span class="lang-ko">AI/머신러닝</span><span class="lang-en">AI / Machine Learning</span></span>
+                <span class="interest-tag"><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="lang-ko">컴퓨터 비전</span><span class="lang-en">Computer Vision</span></span>
+                <span class="interest-tag"><i class="fa-solid fa-globe" aria-hidden="true"></i><span class="lang-ko">웹 개발</span><span class="lang-en">Web Development</span></span>
+                <span class="interest-tag"><i class="fa-solid fa-robot" aria-hidden="true"></i><span class="lang-ko">로보틱스</span><span class="lang-en">Robotics</span></span>
+                <span class="interest-tag"><i class="fa-solid fa-leaf" aria-hidden="true"></i><span class="lang-ko">환경 지속가능성</span><span class="lang-en">Sustainability</span></span>
               </div>
             </div>
 
-            <!-- 수상 통계 -->
             <div class="about__stats">
-              <div class="stat-item">
-                <span class="stat-number" data-target="12">0</span>
-                <span class="stat-label">
-                  <span class="lang-ko">수상</span>
-                  <span class="lang-en">Awards</span>
-                </span>
-              </div>
-              <div class="stat-item">
-                <span class="stat-number" data-target="4">0</span>
-                <span class="stat-label">
-                  <span class="lang-ko">기술 스택</span>
-                  <span class="lang-en">Skills</span>
-                </span>
-              </div>
-              <div class="stat-item">
-                <span class="stat-number" data-target="6">0</span>
-                <span class="stat-label">
-                  <span class="lang-ko">주요 프로젝트</span>
-                  <span class="lang-en">Projects</span>
-                </span>
-              </div>
+              <a class="stat-item" href="#awards">
+                <span class="stat-number" data-target="13">13</span>
+                <span class="stat-label"><span class="lang-ko">수상</span><span class="lang-en">Awards</span></span>
+              </a>
+              <a class="stat-item" href="#projects">
+                <span class="stat-number" data-target="10">10</span>
+                <span class="stat-label"><span class="lang-ko">프로젝트</span><span class="lang-en">Projects</span></span>
+              </a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== SECTION 3: SKILLS ===== -->
+    <!-- ===== SKILLS ===== -->
     <section class="skills section" id="skills">
       <div class="container">
         <div class="section__header reveal">
-          <span class="section__tag">What I Know</span>
-          <h2 class="section__title">Skills</h2>
+          <h2 class="section__title"><span class="lang-ko">기술</span><span class="lang-en">Skills</span></h2>
         </div>
 
-        <!-- 스킬 카테고리 그리드 -->
         <div class="skills__grid">
-
-          <!-- AI/ML 카테고리 -->
-          <div class="skill-category skill-category--ai reveal">
-            <div class="skill-category__header">
-              <div class="skill-category__icon skill-category__icon--ai">
-                <i class="fa-solid fa-brain"></i>
-              </div>
-              <h3>AI / Robotics</h3>
-            </div>
+          <div class="skill-category reveal">
+            <h3 class="skill-category__title"><span class="lang-ko">AI · 로보틱스</span><span class="lang-en">AI & Robotics</span></h3>
             <div class="skill-tags">
-              <span class="skill-tag"><i class="fa-solid fa-bullseye"></i> YOLOv8</span>
-              <span class="skill-tag"><i class="fa-solid fa-fire-flame-curved"></i> PyTorch</span>
-              <span class="skill-tag"><i class="fa-solid fa-robot"></i> LeRobot</span>
-              <span class="skill-tag"><i class="fa-solid fa-hand-sparkles"></i> MediaPipe</span>
-              <span class="skill-tag"><i class="fa-solid fa-eye"></i> OpenCV</span>
-              <span class="skill-tag"><i class="fa-solid fa-microchip"></i> Arduino</span>
+              <span class="skill-tag">PyTorch</span>
+              <span class="skill-tag">OpenCV</span>
+              <span class="skill-tag">YOLOv8</span>
+              <span class="skill-tag">MediaPipe</span>
+              <span class="skill-tag">DINOv2</span>
+              <span class="skill-tag">LeRobot</span>
+              <span class="skill-tag">LeIsaac</span>
+              <span class="skill-tag">NVIDIA GR00T</span>
+              <span class="skill-tag">Arduino</span>
             </div>
           </div>
 
-          <!-- 웹 개발 카테고리 -->
-          <div class="skill-category skill-category--web reveal">
-            <div class="skill-category__header">
-              <div class="skill-category__icon skill-category__icon--web">
-                <i class="fa-solid fa-code"></i>
-              </div>
-              <h3>Web Development</h3>
-            </div>
+          <div class="skill-category reveal">
+            <h3 class="skill-category__title"><span class="lang-ko">웹 개발</span><span class="lang-en">Web</span></h3>
             <div class="skill-tags">
-              <span class="skill-tag"><i class="fa-brands fa-react"></i> React</span>
-              <span class="skill-tag"><i class="fa-solid fa-cube"></i> Next.js</span>
-              <span class="skill-tag"><i class="fa-solid fa-code"></i> HTML / CSS / JS</span>
+              <span class="skill-tag">React</span>
+              <span class="skill-tag">Next.js</span>
+              <span class="skill-tag">HTML / CSS / JS</span>
             </div>
           </div>
 
-          <!-- 백엔드 카테고리 -->
-          <div class="skill-category skill-category--backend reveal">
-            <div class="skill-category__header">
-              <div class="skill-category__icon skill-category__icon--backend">
-                <i class="fa-solid fa-server"></i>
-              </div>
-              <h3>Backend</h3>
-            </div>
+          <div class="skill-category reveal">
+            <h3 class="skill-category__title"><span class="lang-ko">백엔드</span><span class="lang-en">Backend</span></h3>
             <div class="skill-tags">
-              <span class="skill-tag"><i class="fa-solid fa-bolt"></i> FastAPI</span>
-              <span class="skill-tag"><i class="fa-solid fa-plug"></i> WebSocket</span>
-              <span class="skill-tag"><i class="fa-brands fa-python"></i> Python</span>
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">FastAPI</span>
+              <span class="skill-tag">WebSocket</span>
             </div>
           </div>
 
-          <!-- 기타 카테고리 -->
-          <div class="skill-category skill-category--other reveal">
-            <div class="skill-category__header">
-              <div class="skill-category__icon skill-category__icon--other">
-                <i class="fa-solid fa-wrench"></i>
-              </div>
-              <h3>Other Tools</h3>
-            </div>
-            <!-- 태그 형태 기술 표시 -->
+          <div class="skill-category reveal">
+            <h3 class="skill-category__title"><span class="lang-ko">그 밖의 도구</span><span class="lang-en">Other tools</span></h3>
             <div class="skill-tags">
-              <span class="skill-tag">
-                <i class="fa-solid fa-helicopter"></i>
-                <span class="lang-ko">드론 제어</span>
-                <span class="lang-en">Drone Control</span>
-              </span>
-              <span class="skill-tag">
-                <i class="fa-solid fa-spider"></i>
-                <span class="lang-ko">데이터 크롤링</span>
-                <span class="lang-en">Web Scraping</span>
-              </span>
-              <span class="skill-tag">
-                <i class="fa-solid fa-map"></i>
-                <span class="lang-ko">지도 API</span>
-                <span class="lang-en">Map APIs</span>
-              </span>
-              <span class="skill-tag"><i class="fa-brands fa-git-alt"></i> Git</span>
-              <span class="skill-tag"><i class="fa-brands fa-docker"></i> Docker</span>
-              <span class="skill-tag"><i class="fa-solid fa-camera"></i> Computer Vision</span>
+              <span class="skill-tag">Git</span>
+              <span class="skill-tag">Docker</span>
+              <span class="skill-tag"><span class="lang-ko">드론 제어</span><span class="lang-en">Drone control</span></span>
+              <span class="skill-tag"><span class="lang-ko">데이터 크롤링</span><span class="lang-en">Web scraping</span></span>
+              <span class="skill-tag"><span class="lang-ko">지도 API</span><span class="lang-en">Map APIs</span></span>
             </div>
           </div>
-
         </div>
       </div>
     </section>
 
-    <!-- ===== SECTION 4: PROJECTS ===== -->
+    <!-- ===== PROJECTS ===== -->
     <section class="projects section" id="projects">
       <div class="container">
         <div class="section__header reveal">
-          <span class="section__tag">Selected work · 2023—2026</span>
-          <h2 class="section__title">Built in the real world.</h2>
-          <p class="section__subtitle">
-            <span class="lang-ko">실험실과 현장에서 실제로 작동시킨 AI 프로젝트입니다.</span>
-            <span class="lang-en">AI systems tested beyond the slide deck—in labs, products and the field.</span>
-          </p>
+          <h2 class="section__title"><span class="lang-ko">프로젝트</span><span class="lang-en">Projects</span></h2>
         </div>
 
         <div class="project-sequence">
-          <article class="project-showcase project-showcase--reverse reveal" data-project-focus data-project-name="drone">
-            <div class="project-showcase__media project-showcase__media--slider project-showcase__media--drone">
-              <div class="project-slider project-slider--drone" data-project-slider tabindex="0" aria-label="실시간 군중밀도 모니터링 데모와 수상 기록 슬라이드">
+          <article class="project-showcase project-showcase--reverse reveal" data-project-name="drone">
+            <div class="project-showcase__media project-showcase__media--slider">
+              <div class="project-slider" data-project-slider tabindex="0" role="group" aria-label="군중밀도 드론 데모 영상과 수상 사진" data-en-aria-label="Crowd density drone demo video and award photos">
                 <div class="project-slider__slide project-slider__slide--video is-active" data-project-slide aria-hidden="false">
-                  <iframe src="https://www.youtube.com/embed/WXHzLcVCvhw" title="실시간 군중밀도 모니터링 드론 시스템 데모" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                  <iframe src="https://www.youtube.com/embed/WXHzLcVCvhw" title="실시간 군중밀도 모니터링 드론 데모" data-en-title="Crowd density drone demo" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </div>
                 <button class="project-slider__slide" data-project-slide type="button" aria-hidden="true" style="--slide-image: url('Img/projects/drone-award-2024.webp')">
-                  <img src="Img/projects/drone-award-2024.webp" alt="2024 스마트한 지역관광 문제해결 프로젝트 해커톤 최우수상 수상 현장" width="1440" height="1080" loading="lazy" decoding="async" />
+                  <img src="Img/projects/drone-award-2024.webp" alt="2024 스마트한 지역관광 문제해결 프로젝트 해커톤 최우수상 수상 현장" data-en-alt="Receiving the top excellence award at the 2024 Smart Regional Tourism Hackathon" width="1440" height="1080" loading="lazy" decoding="async" />
                 </button>
                 <button class="project-slider__slide" data-project-slide type="button" aria-hidden="true" style="--slide-image: url('Img/projects/drone-graduation-panel.webp')">
-                  <img src="Img/projects/drone-graduation-panel.webp" alt="실시간 영상데이터를 활용한 군중밀집 감지드론 시스템 졸업작품 판넬" width="1274" height="1800" loading="lazy" decoding="async" />
+                  <img src="Img/projects/drone-graduation-panel.webp" alt="실시간 영상데이터를 활용한 군중밀집 감지드론 시스템 졸업작품 판넬" data-en-alt="Exhibition panel for the crowd density drone system" width="1274" height="1800" loading="lazy" decoding="async" />
                 </button>
-                <div class="project-award-stack" aria-label="대상 및 최우수상 수상">
-                  <span class="project-award-badge"><i class="fa-solid fa-trophy" aria-hidden="true"></i>대상</span>
-                  <span class="project-award-badge"><i class="fa-solid fa-trophy" aria-hidden="true"></i>최우수상</span>
-                </div>
+                <span class="project-award-badge"><i class="fa-solid fa-trophy" aria-hidden="true"></i><span class="lang-ko">최우수상 2회</span><span class="lang-en">Top Excellence ×2</span></span>
                 <div class="project-slider__chrome">
-                  <span class="project-slider__brand"><i class="fa-solid fa-helicopter" aria-hidden="true"></i><span class="project-slider__brand-label">Field archive</span></span>
                   <div class="project-slider__controls">
-                    <button type="button" data-project-slider-prev aria-label="이전 드론 프로젝트 미디어"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                    <button type="button" data-project-slider-prev aria-label="이전 드론 프로젝트 사진" data-en-aria-label="Previous drone project slide"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
                     <span data-project-slider-count aria-live="polite">1 / 3</span>
-                    <button type="button" data-project-slider-next aria-label="다음 드론 프로젝트 미디어"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                    <button type="button" data-project-slider-next aria-label="다음 드론 프로젝트 사진" data-en-aria-label="Next drone project slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
                   </div>
                 </div>
               </div>
             </div>
             <div class="project-showcase__content">
-              <div class="project-showcase__meta"><span>01</span><span>Computer Vision · 2024</span></div>
-              <h3><span class="lang-ko">실시간 군중밀도 모니터링</span><span class="lang-en">Live crowd intelligence</span></h3>
-              <p class="lang-ko">드론 시점의 왜곡을 Homography로 보정하고 YOLOv8 탐지 결과를 실제 혼잡도와 관광 추천 서비스로 연결했습니다.</p>
-              <p class="lang-en">Corrects drone perspective with homography and turns YOLOv8 detections into live crowd density and tourism recommendations.</p>
+              <div class="project-showcase__meta"><span>01</span><span class="lang-ko">컴퓨터 비전 · 2023–2024</span><span class="lang-en">Computer Vision · 2023–2024</span></div>
+              <h3><span class="lang-ko">실시간 군중밀도 모니터링 드론</span><span class="lang-en">Live crowd density drone</span></h3>
+              <p class="lang-ko">드론 시점의 왜곡을 Homography로 보정하고 YOLOv8 탐지 결과를 실제 혼잡도로 바꿔, 덜 붐비는 관광지를 추천하는 웹 서비스로 연결했습니다.</p>
+              <p class="lang-en">Corrects drone perspective with homography, turns YOLOv8 detections into real crowd density, and feeds a web service that recommends less crowded tourist spots.</p>
               <dl class="project-showcase__facts">
-                <div><dt>KNU Capstone</dt><dd>대상</dd></div>
-                <div><dt>Graduation Exhibition</dt><dd>최우수상</dd></div>
+                <div><dt><span class="lang-ko">IT대학 작품 경진대회 2023</span><span class="lang-en">KNU College of IT 2023</span></dt><dd><span class="lang-ko">최우수상</span><span class="lang-en">Top Excellence</span></dd></div>
+                <div><dt><span class="lang-ko">한국관광공사 해커톤 2024</span><span class="lang-en">KTO Hackathon 2024</span></dt><dd><span class="lang-ko">최우수상</span><span class="lang-en">Top Excellence</span></dd></div>
               </dl>
               <div class="project-showcase__links">
-                <a class="project-showcase__link" href="https://youtu.be/WXHzLcVCvhw" target="_blank" rel="noreferrer">Watch demo <span>↗</span></a>
-                <a class="project-showcase__link" href="https://www.newscj.com/news/articleView.html?idxno=3167159" target="_blank" rel="noreferrer">Read article <span>↗</span></a>
+                <a class="project-showcase__link" href="https://youtu.be/WXHzLcVCvhw" target="_blank" rel="noreferrer"><span class="lang-ko">데모 영상</span><span class="lang-en">Watch demo</span><span class="link-arrow" aria-hidden="true">↗</span></a>
+                <a class="project-showcase__link" href="https://www.newscj.com/news/articleView.html?idxno=3167159" target="_blank" rel="noreferrer"><span class="lang-ko">기사 보기</span><span class="lang-en">Read article</span><span class="link-arrow" aria-hidden="true">↗</span></a>
               </div>
             </div>
           </article>
 
-          <article class="project-showcase project-showcase--pillosuffer reveal" data-project-focus data-project-name="pillosuffer">
+          <article class="project-showcase reveal" data-project-name="vora">
+            <div class="project-showcase__media project-showcase__media--video">
+              <video controls muted loop playsinline preload="none" poster="Img/projects/vora-demo-poster.webp" width="1120" height="630" aria-label="VoRA 로봇팔이 포도 인형을 집어 그릇에 옮기는 영상" data-en-aria-label="VoRA robot arm picking up a toy grape and placing it in a bowl">
+                <source src="video/vora_demo.mp4" type="video/mp4" />
+              </video>
+              <span class="project-award-badge"><i class="fa-solid fa-trophy" aria-hidden="true"></i><span class="lang-ko">장려상</span><span class="lang-en">Encouragement</span></span>
+            </div>
+            <div class="project-showcase__content">
+              <div class="project-showcase__meta"><span>02</span><span class="lang-ko">로보틱스 · 2026</span><span class="lang-en">Robotics · 2026</span></div>
+              <h3>VoRA</h3>
+              <p class="lang-ko">말로 시키면 물건을 찾아 그릇에 옮기는 로봇팔입니다. 음성을 글로 바꿔 명령을 해석하고, GR00T N1.5 모델이 카메라 화면을 보며 SO-101 로봇팔을 움직입니다. 4인 팀으로 만들었습니다.</p>
+              <p class="lang-en">A robot arm that picks up the object you name and places it in a bowl. Speech is transcribed and parsed into a command, then GR00T N1.5 drives an SO-101 arm from camera input. Built by a team of four.</p>
+              <dl class="project-showcase__facts">
+                <div><dt><span class="lang-ko">IT대학 졸업작품 경진대회 2026</span><span class="lang-en">KNU College of IT 2026</span></dt><dd><span class="lang-ko">장려상</span><span class="lang-en">Encouragement</span></dd></div>
+                <div><dt><span class="lang-ko">팀 자체 시험 성공</span><span class="lang-en">Team test, successful runs</span></dt><dd>175 / 180</dd></div>
+              </dl>
+              <div class="project-showcase__links">
+                <a class="project-showcase__link" href="https://github.com/jaehyeon03/VoRA" target="_blank" rel="noreferrer"><span class="lang-ko">팀 저장소</span><span class="lang-en">Team repository</span><span class="link-arrow" aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-showcase project-showcase--reverse reveal" data-project-name="pillosuffer">
             <div class="project-showcase__media project-showcase__media--slider">
-              <div class="project-slider" data-project-slider tabindex="0" aria-label="PilloSuffer 제품 및 수상 사진 슬라이드">
+              <div class="project-slider" data-project-slider tabindex="0" role="group" aria-label="PilloSuffer 앱 화면과 수상 사진" data-en-aria-label="PilloSuffer app screen and award photos">
                 <button class="project-slider__slide project-slider__slide--app is-active" data-project-slide type="button" aria-hidden="false" style="--slide-bg: #dfeaff; --slide-image: url('Img/projects/pillosuffer-app-home.webp')">
-                  <img src="Img/projects/pillosuffer-app-home.webp" alt="PilloSuffer 약과 음식 상호작용 확인 앱의 휴대폰 메인 화면" width="891" height="1800" loading="lazy" decoding="async" />
+                  <img src="Img/projects/pillosuffer-app-home.webp" alt="PilloSuffer 약과 음식 상호작용 확인 앱의 휴대폰 메인 화면" data-en-alt="Home screen of the PilloSuffer drug and food interaction app" width="891" height="1800" loading="lazy" decoding="async" />
                 </button>
                 <button class="project-slider__slide" data-project-slide type="button" aria-hidden="true" style="--slide-image: url('Img/projects/pillosuffer-award-2026.webp')">
-                  <img src="Img/projects/pillosuffer-award-2026.webp" alt="2026 X+AI·SW 융합프로젝트 PilloSuffer 우수상 상장과 상금 패널" width="1020" height="1400" loading="lazy" decoding="async" />
+                  <img src="Img/projects/pillosuffer-award-2026.webp" alt="2026 X+AI·SW 융합 프로젝트 경진대회 PilloSuffer 우수상 상장과 상금 패널" data-en-alt="PilloSuffer excellence award from the 2026 X+AI·SW Convergence Project Competition" width="1020" height="1400" loading="lazy" decoding="async" />
                 </button>
                 <button class="project-slider__slide" data-project-slide type="button" aria-hidden="true" style="--slide-image: url('Img/projects/pillosuffer-encouragement-2026.webp')">
-                  <img src="Img/projects/pillosuffer-encouragement-2026.webp" alt="PilloSuffer 혁신융합 창업 아이디어톤 장려상 수상 기록" width="768" height="1024" loading="lazy" decoding="async" />
+                  <img src="Img/projects/pillosuffer-encouragement-2026.webp" alt="PilloSuffer 혁신융합 창업 아이디어톤 장려상 수상 사진" data-en-alt="PilloSuffer encouragement award from the Innovation Convergence Startup Ideathon" width="768" height="1024" loading="lazy" decoding="async" />
                 </button>
-                <span class="project-award-badge"><i class="fa-solid fa-trophy" aria-hidden="true"></i>우수상 · 장려상</span>
+                <span class="project-award-badge"><i class="fa-solid fa-trophy" aria-hidden="true"></i><span class="lang-ko">우수상 · 장려상 · 특별상</span><span class="lang-en">3 awards</span></span>
                 <div class="project-slider__chrome">
-                  <span class="project-slider__brand"><img src="Img/projects/pillosuffer-mark.svg" alt="" width="90" height="90" /><span class="project-slider__brand-label">Award archive</span></span>
                   <div class="project-slider__controls">
-                    <button type="button" data-project-slider-prev aria-label="이전 수상 사진"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                    <button type="button" data-project-slider-prev aria-label="이전 PilloSuffer 사진" data-en-aria-label="Previous PilloSuffer slide"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
                     <span data-project-slider-count aria-live="polite">1 / 3</span>
-                    <button type="button" data-project-slider-next aria-label="다음 수상 사진"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                    <button type="button" data-project-slider-next aria-label="다음 PilloSuffer 사진" data-en-aria-label="Next PilloSuffer slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
                   </div>
                 </div>
               </div>
             </div>
             <div class="project-showcase__content">
-              <div class="project-showcase__meta"><span>02</span><span>Health AI · 2026</span></div>
+              <div class="project-showcase__meta"><span>03</span><span class="lang-ko">헬스케어 AI · 2026</span><span class="lang-en">Health AI · 2026</span></div>
               <h3>PilloSuffer</h3>
-              <p class="lang-ko">약봉투 OCR과 근거 기반 RAG를 결합해 약과 음식·영양제의 상호작용을 쉬운 언어로 설명하는 복약 안전 서비스입니다.</p>
-              <p class="lang-en">A medication-safety service combining prescription OCR with evidence-grounded RAG for drug, food and supplement interactions.</p>
+              <p class="lang-ko">약봉투 사진을 OCR로 읽고 RAG로 근거를 찾아, 약과 음식·영양제의 상호작용을 쉬운 말로 설명하는 복약 안전 서비스입니다.</p>
+              <p class="lang-en">A medication-safety service that reads prescription bags with OCR, retrieves evidence with RAG, and explains drug, food and supplement interactions in plain language.</p>
               <dl class="project-showcase__facts">
-                <div><dt>Validated</dt><dd>99 cases</dd></div>
-                <div><dt>Accuracy</dt><dd>96.97%</dd></div>
+                <div><dt><span class="lang-ko">자체 평가 문항</span><span class="lang-en">Internal test set</span></dt><dd><span class="lang-ko">99건</span><span class="lang-en">99 cases</span></dd></div>
+                <div><dt><span class="lang-ko">자체 평가 정확도</span><span class="lang-en">Internal test accuracy</span></dt><dd>96.97%</dd></div>
               </dl>
-              <a class="project-showcase__link" href="https://github.com/jamessung644/Pillosuffer" target="_blank" rel="noreferrer">View case study <span>↗</span></a>
+              <div class="project-showcase__links">
+                <a class="project-showcase__link" href="https://github.com/jamessung644/Pillosuffer" target="_blank" rel="noreferrer"><span class="lang-ko">저장소 보기</span><span class="lang-en">View repository</span><span class="link-arrow" aria-hidden="true">↗</span></a>
+              </div>
             </div>
           </article>
 
-          <article class="project-showcase project-showcase--reverse reveal" data-project-focus data-project-name="brave-tylenol">
+          <article class="project-showcase reveal" data-project-name="yakbang">
+            <div class="project-showcase__media project-showcase__media--slider">
+              <div class="project-slider" data-project-slider tabindex="0" role="group" aria-label="약방 앱 화면" data-en-aria-label="YakBang app screens">
+                <button class="project-slider__slide project-slider__slide--light is-active" data-project-slide type="button" aria-hidden="false">
+                  <img src="Img/projects/yakbang-scan.webp" alt="약방 앱의 약봉투 스캔 화면과 내 약 목록 화면" data-en-alt="YakBang prescription scan screen and medicine list" width="1600" height="1636" loading="lazy" decoding="async" />
+                </button>
+                <button class="project-slider__slide project-slider__slide--light" data-project-slide type="button" aria-hidden="true">
+                  <img src="Img/projects/yakbang-learning.webp" alt="약 설명을 읽고 확인 문제를 푸는 약방 앱 학습 화면 세 장" data-en-alt="Three YakBang learning screens with a short explanation and a check question" width="1600" height="1108" loading="lazy" decoding="async" />
+                </button>
+                <span class="project-award-badge"><i class="fa-solid fa-trophy" aria-hidden="true"></i><span class="lang-ko">우수상</span><span class="lang-en">Excellence</span></span>
+                <div class="project-slider__chrome">
+                  <div class="project-slider__controls">
+                    <button type="button" data-project-slider-prev aria-label="이전 약방 화면" data-en-aria-label="Previous YakBang slide"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                    <span data-project-slider-count aria-live="polite">1 / 2</span>
+                    <button type="button" data-project-slider-next aria-label="다음 약방 화면" data-en-aria-label="Next YakBang slide"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="project-showcase__content">
+              <div class="project-showcase__meta"><span>04</span><span class="lang-ko">헬스케어 AI · 2026</span><span class="lang-en">Health AI · 2026</span></div>
+              <h3><span class="lang-ko">약방</span><span class="lang-en">YakBang</span></h3>
+              <p class="lang-ko">어르신이 자기 약을 직접 익히는 학습 앱입니다. 약봉투를 찍으면 식약처 제품 정보로 약을 확인하고, 짧은 설명 한 장과 문제 하나로 나눠 알려 줍니다.</p>
+              <p class="lang-en">A learning app that helps older adults understand their own medicine. It matches a photographed prescription bag to official Korean drug records, then teaches with one short explanation and one question at a time.</p>
+              <dl class="project-showcase__facts">
+                <div><dt><span class="lang-ko">지역문제 프로젝트 공모전 2026</span><span class="lang-en">KNU Regional Project Contest 2026</span></dt><dd><span class="lang-ko">우수상</span><span class="lang-en">Excellence</span></dd></div>
+                <div><dt><span class="lang-ko">약 정보 출처</span><span class="lang-en">Drug data source</span></dt><dd><span class="lang-ko">식약처</span><span class="lang-en">Korea MFDS</span></dd></div>
+              </dl>
+              <div class="project-showcase__links">
+                <a class="project-showcase__link" href="https://yakbang-hazel.vercel.app" target="_blank" rel="noreferrer"><span class="lang-ko">앱 열기</span><span class="lang-en">Open app</span><span class="link-arrow" aria-hidden="true">↗</span></a>
+                <a class="project-showcase__link" href="https://github.com/jamessung644/YakBang" target="_blank" rel="noreferrer"><span class="lang-ko">저장소 보기</span><span class="lang-en">View repository</span><span class="link-arrow" aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-showcase project-showcase--reverse reveal" data-project-name="brave-tylenol">
             <div class="project-showcase__media project-showcase__media--brave">
-              <img src="Img/projects/brave-tylenol-team.webp" alt="Brave Tylenol 팀이 Lunit 행사장에서 파란 조형물과 함께 촬영한 사진" width="1620" height="2160" loading="lazy" decoding="async" />
-              <span class="project-showcase__caption">BRAVE TYLENOL · LUNIT L2</span>
+              <img src="Img/projects/brave-tylenol-team.webp" alt="Brave Tylenol 팀이 Lunit 행사장에서 파란 조형물과 함께 찍은 사진" data-en-alt="The Brave Tylenol team beside a blue sculpture at the Lunit event" width="1620" height="2160" loading="lazy" decoding="async" />
             </div>
             <div class="project-showcase__content">
-              <div class="project-showcase__meta"><span>03</span><span>Medical AI · 2026</span></div>
+              <div class="project-showcase__meta"><span>05</span><span class="lang-ko">의료 AI · 2026</span><span class="lang-en">Medical AI · 2026</span></div>
               <h3>Brave Tylenol</h3>
-              <p class="lang-ko">Lunit L2와 의료 안전 프롬프트를 결합한 멀티턴 건강관리 서버입니다. 평가 환경에서 전체 대화를 보존하며 안정적인 동시 요청 처리를 검증했습니다.</p>
-              <p class="lang-en">A multi-turn healthcare server built on Lunit L2, preserving complete conversation context while enforcing medical-safety constraints.</p>
+              <p class="lang-ko">Lunit L2 모델에 의료 안전 규칙을 더한 건강 상담 서버입니다. 여러 번 주고받은 대화 전체를 기억하고, 동시 요청도 안정적으로 처리합니다.</p>
+              <p class="lang-en">A health consultation server that adds medical-safety rules to the Lunit L2 model, keeps the full multi-turn conversation, and handles concurrent requests reliably.</p>
               <dl class="project-showcase__facts">
-                <div><dt>HealthBench</dt><dd>49.80</dd></div>
-                <div><dt>Concurrency</dt><dd>16/16</dd></div>
+                <div><dt><span class="lang-ko">HealthBench 개발 점수</span><span class="lang-en">HealthBench, dev score</span></dt><dd>49.80</dd></div>
+                <div><dt><span class="lang-ko">동시 요청 처리</span><span class="lang-en">Concurrent requests</span></dt><dd>16 / 16</dd></div>
               </dl>
-              <a class="project-showcase__link" href="https://github.com/jamessung644/BraveTylenol" target="_blank" rel="noreferrer">View repository <span>↗</span></a>
+              <div class="project-showcase__links">
+                <a class="project-showcase__link" href="https://github.com/jamessung644/BraveTylenol" target="_blank" rel="noreferrer"><span class="lang-ko">저장소 보기</span><span class="lang-en">View repository</span><span class="link-arrow" aria-hidden="true">↗</span></a>
+              </div>
             </div>
           </article>
 
-          <article class="project-showcase project-showcase--codebuddy reveal" data-project-focus data-project-name="code-buddy">
+          <article class="project-showcase reveal" data-project-name="code-buddy">
             <div class="project-showcase__media project-showcase__media--codebuddy">
-              <img src="Img/codebuddy_icon.png" alt="Code Buddy 픽셀아트 데스크톱 펫 아이콘" width="1024" height="1024" loading="lazy" decoding="async" />
-              <span class="project-showcase__caption">PIXEL COMPANION · ELECTRON</span>
+              <img src="Img/codebuddy_icon.png" alt="Code Buddy 픽셀아트 데스크톱 펫 아이콘" data-en-alt="Code Buddy pixel-art desktop pet icon" width="1024" height="1024" loading="lazy" decoding="async" />
             </div>
             <div class="project-showcase__content">
-              <div class="project-showcase__meta"><span>04</span><span>Desktop AI · 2026</span></div>
+              <div class="project-showcase__meta"><span>06</span><span class="lang-ko">데스크톱 AI · 2026</span><span class="lang-en">Desktop AI · 2026</span></div>
               <h3>Code Buddy</h3>
-              <p class="lang-ko">macOS 데스크톱 위를 돌아다니는 픽셀아트 AI 펫입니다. 개발자·디자이너·기획자 등 역할별 동료를 불러 여러 AI 모델과 함께 코딩할 수 있습니다.</p>
-              <p class="lang-en">Pixel-art AI companions that live on the macOS desktop, pairing specialized pet roles with multiple AI providers for collaborative coding.</p>
+              <p class="lang-ko">macOS 화면 위를 돌아다니는 픽셀아트 AI 펫입니다. 개발자, 디자이너, 기획자 역할의 펫을 불러 여러 AI 모델과 함께 코딩합니다.</p>
+              <p class="lang-en">Pixel-art AI pets that live on the macOS desktop. Call up a developer, designer or planner pet and code together with several AI models.</p>
               <dl class="project-showcase__facts">
-                <div><dt>Platform</dt><dd>macOS</dd></div>
-                <div><dt>Roles</dt><dd>6 pets</dd></div>
+                <div><dt><span class="lang-ko">플랫폼</span><span class="lang-en">Platform</span></dt><dd>macOS</dd></div>
+                <div><dt><span class="lang-ko">펫 역할</span><span class="lang-en">Pet roles</span></dt><dd><span class="lang-ko">6종</span><span class="lang-en">6</span></dd></div>
               </dl>
-              <a class="project-showcase__link" href="https://github.com/jamessung644/codebuddy" target="_blank" rel="noreferrer">View repository <span>↗</span></a>
+              <div class="project-showcase__links">
+                <a class="project-showcase__link" href="https://github.com/jamessung644/codebuddy" target="_blank" rel="noreferrer"><span class="lang-ko">저장소 보기</span><span class="lang-en">View repository</span><span class="link-arrow" aria-hidden="true">↗</span></a>
+              </div>
             </div>
           </article>
+
+          <a class="project-archive__item reveal" data-project-name="emrdm" href="https://github.com/jamessung644/emrdm-cloud-removal-demo" target="_blank" rel="noreferrer">
+            <span>07</span><strong><span class="lang-ko">위성영상 구름 제거</span><span class="lang-en">Satellite cloud removal</span></strong><em>EMRDM · PyTorch · Sentinel-2</em><b><span class="lang-ko">브라우저 데모</span><span class="lang-en">Browser demo</span> ↗</b>
+          </a>
+
+          <a class="project-archive__item reveal" data-project-name="nooby-gil" href="https://github.com/jamessung644/Nooby-Gil" target="_blank" rel="noreferrer">
+            <span>08</span><strong><span class="lang-ko">누비길</span><span class="lang-en">Nooby-Gil</span></strong><em>Android · Pleos</em><b><span class="lang-ko">차량용 드라이브 앱 시제품</span><span class="lang-en">In-car scenic drive prototype</span> ↗</b>
+          </a>
 
           <a class="project-archive__item reveal" data-project-name="signature-mk1" href="https://github.com/jamessung644/Signiture-MK1" target="_blank" rel="noreferrer">
-            <span>05</span><strong>Signature MK1</strong><em>MediaPipe · Arduino · Robotics</em><b>Gesture-controlled hand ↗</b>
+            <span>09</span><strong>Signature MK1</strong><em>MediaPipe · Arduino</em><b><span class="lang-ko">손동작 인식 로봇손</span><span class="lang-en">Gesture-controlled hand</span> ↗</b>
           </a>
 
           <a class="project-archive__item reveal" data-project-name="pill-good" href="https://github.com/jamessung644/Pill-Good" target="_blank" rel="noreferrer">
-            <span>06</span><strong>Pill Good</strong><em>Swift · Arduino · IoT</em><b>Smart dispenser ↗</b>
+            <span>10</span><strong>Pill Good</strong><em>Swift · Arduino · IoT</em><b><span class="lang-ko">스마트 알약 디스펜서</span><span class="lang-en">Smart pill dispenser</span> ↗</b>
           </a>
-        </div>
-
-        <div class="projects__grid projects__grid--legacy-v1" hidden aria-hidden="true">
-
-          <article class="project-card project-card--featured project-card--latest reveal" data-project-focus>
-            <div class="project-card__image project-card__image--tylenol">
-              <div class="project-orbit" aria-hidden="true">
-                <span>HEALTH<br>BENCH</span>
-                <i></i>
-              </div>
-              <span class="project-state">LATEST · 2026</span>
-            </div>
-            <div class="project-card__content">
-              <div class="project-card__tags">
-                <span class="project-tag">Lunit L2</span>
-                <span class="project-tag">Medical RAG</span>
-                <span class="project-tag">OpenAI API</span>
-                <span class="project-tag">Docker</span>
-              </div>
-              <h3 class="project-card__title">Brave Tylenol</h3>
-              <p class="project-card__desc lang-ko">Lunit L2와 선택적 의료 RAG를 결합한 멀티턴 건강관리 챗봇입니다. 전체 대화 보존, 의료 안전 프롬프트, 4초 제한 검색과 동시성 제어를 설계해 HealthBench 개발 점수 49.80과 실제 L2 16/16 동시 요청 성공을 확인했습니다.</p>
-              <p class="project-card__desc lang-en">A multi-turn healthcare assistant combining Lunit L2 with selective medical RAG. Conversation preservation, safety prompting, bounded retrieval and concurrency control produced a 49.80 development score and 16/16 successful concurrent L2 requests.</p>
-              <div class="project-card__links">
-                <a href="https://github.com/jamessung644/BraveTylenol" target="_blank" rel="noreferrer" class="project-link"><i class="fa-brands fa-github"></i> GitHub</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 프로젝트 카드 1: 드론 + 관광 통합 프로젝트 (메인) -->
-          <article class="project-card project-card--featured reveal" data-project-focus>
-            <!-- 왼쪽: YouTube 데모 영상 -->
-            <div class="project-card__image">
-              <div class="project-video-wrap">
-                <iframe src="https://www.youtube.com/embed/WXHzLcVCvhw" title="실시간 군중밀도 모니터링 드론 시스템 데모" frameborder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowfullscreen></iframe>
-              </div>
-              <!-- 수상 배지 -->
-              <div class="project-card__badge">
-                <i class="fa-solid fa-trophy"></i>
-                <span class="lang-ko">대상 · 1위</span>
-                <span class="lang-en">Grand Prize · 1st Place</span>
-              </div>
-            </div>
-
-            <div class="project-card__content">
-              <div class="project-card__tags">
-                <span class="project-tag project-tag--ai">YOLOv8</span>
-                <span class="project-tag project-tag--ai">PyTorch</span>
-                <span class="project-tag project-tag--ai">Homography</span>
-                <span class="project-tag project-tag--web">React</span>
-                <span class="project-tag project-tag--web">FastAPI</span>
-                <span class="project-tag project-tag--web">WebSocket</span>
-              </div>
-
-              <h3 class="project-card__title">
-                <span class="lang-ko">실시간 군중밀도 모니터링 드론 시스템<br><span class="project-card__title-sub">& AI 기반 관광 추천 웹
-                    서비스</span></span>
-                <span class="lang-en">Real-time Crowd Density Monitoring Drone System<br><span
-                    class="project-card__title-sub">& AI-based Tourism Recommendation Web Service</span></span>
-              </h3>
-              <p class="project-card__desc">
-                <span class="lang-ko">Homography Estimation으로 드론 영상의 군중 밀도를 실시간 분석하고, YOLOv8 + Transfer
-                  Learning(VisDrone Dataset)으로 학습한 모델을 활용합니다. 분석 결과를 AI 추천 알고리즘·지도 API와 연동해 혼잡도 기반 맞춤형 관광지 추천 서비스로 확장한
-                  통합 프로젝트입니다.</span>
-                <span class="lang-en">Uses Homography Estimation to analyze crowd density from drone footage in
-                  real-time, utilizing a model trained with YOLOv8 + Transfer Learning (VisDrone Dataset). An integrated
-                  project that links analysis results with AI recommendation algorithms and map APIs to recommend
-                  personalized tour spots based on crowd levels.</span>
-              </p>
-
-              <!-- 수상 정보 -->
-              <div class="project-awards">
-                <div class="award-item">
-                  <i class="fa-solid fa-medal"></i>
-                  <div>
-                    <strong class="lang-ko">KNU 전공 및 졸업작품 경진대회</strong>
-                    <strong class="lang-en">KNU Major & Graduation Design Competition</strong>
-                    <span class="lang-ko">최우수상 수상</span>
-                    <span class="lang-en">First Prize Award</span>
-                  </div>
-                </div>
-                <div class="award-item">
-                  <i class="fa-solid fa-trophy"></i>
-                  <div>
-                    <strong class="lang-ko">한국관광공사(KTO) 2024 스마트한 지역관광 문제해결 프로젝트 해커톤</strong>
-                    <strong class="lang-en">Korea Tourism Organization (KTO) 2024 Hackathon</strong>
-                    <span class="lang-ko">1위 수상</span>
-                    <span class="lang-en">1st Place Award</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="project-card__links">
-                <a href="https://github.com/jamessung644" target="_blank" class="project-link">
-                  <i class="fa-brands fa-github"></i> GitHub
-                </a>
-                <a href="https://www.newscj.com/news/articleView.html?idxno=3167159" target="_blank"
-                  class="project-link">
-                  <i class="fa-solid fa-newspaper"></i>
-                  <span class="lang-ko">뉴스 기사</span>
-                  <span class="lang-en">News Article</span>
-                </a>
-                <a href="https://youtu.be/WXHzLcVCvhw" target="_blank" class="project-link project-link--demo">
-                  <i class="fa-brands fa-youtube"></i>
-                  <span class="lang-ko">데모 영상</span>
-                  <span class="lang-en">Demo Video</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 프로젝트 카드 2: Pill-Good -->
-          <article class="project-card reveal" data-project-focus>
-            <div class="project-card__image">
-              <div class="project-img project-img--iot">
-                <div class="iot-visual">
-                  <i class="fa-solid fa-pills fa-3x"></i>
-                </div>
-              </div>
-            </div>
-            <div class="project-card__content">
-              <div class="project-card__tags">
-                <span class="project-tag project-tag--other">Swift</span>
-                <span class="project-tag project-tag--other">Arduino</span>
-                <span class="project-tag project-tag--other">IoT</span>
-              </div>
-              <h3 class="project-card__title">
-                <span class="lang-ko">Pill Good (스마트 알약 디스펜서)</span>
-                <span class="lang-en">Pill Good (Smart Pill Dispenser)</span>
-              </h3>
-              <p class="project-card__desc">
-                <span class="lang-ko">개인의 생활 패턴에 맞춰 자동으로 알약을 배출해주는 스마트 디스펜서입니다. iOS 앱 연동을 통해 복약 기록을 저장하고 다중 기기 제어를 지원하여
-                  체계적인 건강 관리를 돕습니다.</span>
-                <span class="lang-en">A smart pill dispenser that automatically dispenses pills based on daily patterns.
-                  Syncs with an iOS app to log medication history and supports multi-device control for organized health
-                  management.</span>
-              </p>
-              <div class="project-card__links">
-                <a href="https://github.com/jamessung644/Pill-Good" target="_blank" class="project-link">
-                  <i class="fa-brands fa-github"></i> GitHub
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 프로젝트 카드 3: Synthetic Hand "Signiture MK1" -->
-          <article class="project-card reveal">
-            <div class="project-card__image">
-              <div class="project-img project-img--drone">
-                <div class="drone-visual">
-                  <i class="fa-solid fa-hand-sparkles fa-3x"></i>
-                </div>
-              </div>
-            </div>
-            <div class="project-card__content">
-              <div class="project-card__tags">
-                <span class="project-tag project-tag--ai">MediaPipe</span>
-                <span class="project-tag project-tag--ai">OpenCV</span>
-                <span class="project-tag project-tag--other">Arduino</span>
-              </div>
-              <h3 class="project-card__title">Synthetic Hand "Signiture MK1"</h3>
-              <p class="project-card__desc">
-                <span class="lang-ko">컴퓨터 비전을 사용하여 사용자의 손 모양을 감지하고, 이를 아두이노로 전송해 로봇팔을 조작하는 시스템입니다. 실시간 웹캠 영상 분석을 통해
-                  제어합니다.</span>
-                <span class="lang-en">A system that detects the user's hand gestures using computer vision and sends
-                  them to Arduino to manipulate a robotic arm. Controlled via real-time webcam analysis.</span>
-              </p>
-              <div class="project-card__links">
-                <a href="https://github.com/jamessung644/Signiture-MK1" target="_blank" class="project-link">
-                  <i class="fa-brands fa-github"></i> GitHub
-                </a>
-                <a href="https://youtu.be/KIa77oBFC2w" target="_blank" class="project-link project-link--demo">
-                  <i class="fa-brands fa-youtube"></i>
-                  <span class="lang-ko">데모 영상</span>
-                  <span class="lang-en">Demo Video</span>
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 프로젝트 카드 4: Codebuddy -->
-          <article class="project-card reveal" data-project-focus>
-            <div class="project-card__image">
-              <div class="project-img project-img--web">
-                <div class="web-visual">
-                  <img src="Img/codebuddy_icon.png" alt="Code Buddy Icon"
-                    style="width: 80px; height: 80px; object-fit: contain; border-radius: 20%; filter: drop-shadow(0 0 10px rgba(0,0,0,0.5));" />
-                </div>
-              </div>
-            </div>
-            <div class="project-card__content">
-              <div class="project-card__tags">
-                <span class="project-tag project-tag--web">Electron</span>
-                <span class="project-tag project-tag--web">JavaScript</span>
-                <span class="project-tag project-tag--ai">Claude / GPT / Ollama</span>
-              </div>
-              <h3 class="project-card__title">Code Buddy</h3>
-              <p class="project-card__desc">
-                <span class="lang-ko">macOS 데스크톱 위에서 살아 움직이는 AI 픽셀아트 코딩 동료 앱입니다. 개발자, 디자이너 등 다양한 역할을 가진 펫들과 채팅하며 코딩 작업을
-                  함께할 수 있습니다.</span>
-                <span class="lang-en">An AI desktop companion app running on macOS with live pixel art characters. Users
-                  can chat with companion pets configured with various roles like developer or designer to assist with
-                  their coding.</span>
-              </p>
-              <div class="project-card__links">
-                <a href="https://github.com/jamessung644/codebuddy" target="_blank" class="project-link">
-                  <i class="fa-brands fa-github"></i> GitHub
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 프로젝트 카드 5: PilloSuffer -->
-          <article class="project-card project-card--wide project-card--pillosuffer reveal" data-project-focus>
-            <div class="project-card__image">
-              <div class="project-img project-img--health">
-                <div class="health-visual">
-                  <i class="fa-solid fa-prescription-bottle-medical fa-3x"></i>
-                </div>
-              </div>
-              <div class="project-card__badge">
-                <i class="fa-solid fa-trophy"></i>
-                <span class="lang-ko">우수상</span>
-                <span class="lang-en">Excellence Award</span>
-              </div>
-            </div>
-            <div class="project-card__content">
-              <div class="project-card__tags">
-                <span class="project-tag project-tag--ai">OCR</span>
-                <span class="project-tag project-tag--ai">LLM (RAG)</span>
-                <span class="project-tag project-tag--web">Supabase</span>
-                <span class="project-tag project-tag--other">DUR API</span>
-              </div>
-              <h3 class="project-card__title">
-                <span class="lang-ko">PilloSuffer</span>
-                <span class="lang-en">PilloSuffer</span>
-                <span class="project-card__title-sub" style="color: var(--accent-red);">
-                  <span class="lang-ko">약-음식·영양제 상호작용 분석 서비스</span>
-                  <span class="lang-en">Drug-Food Interaction Analyzer</span>
-                </span>
-              </h3>
-              <p class="project-card__desc">
-                <span class="lang-ko">약봉투나 처방전을 촬영하여 약 성분을 자동 추출하고, 사용자가 섭취하는 가공식품 및 영양제 성분과의 상호작용 위험도를 AI로 분석하여 직관적인 안전
-                  가이드를 제공합니다.</span>
-                <span class="lang-en">Fuses high-precision OCR and LLM (RAG) to extract ingredients from prescription
-                  envelopes and analyze real-time interaction safety/risk levels with a user's food or supplement
-                  intake.</span>
-              </p>
-              <div class="project-awards">
-                <div class="award-item">
-                  <i class="fa-solid fa-medal"></i>
-                  <div>
-                    <strong class="lang-ko">2026 X+AI·SW 융합프로젝트 경진대회</strong>
-                    <strong class="lang-en">2026 X+AI·SW Convergence Project Competition</strong>
-                    <span class="lang-ko">우수상 수상 · 강원대학교 SW중심대학사업단</span>
-                    <span class="lang-en">Excellence Award · KNU SW-Centered University Program</span>
-                  </div>
-                </div>
-                <div class="award-item">
-                  <i class="fa-solid fa-award"></i>
-                  <div>
-                    <strong class="lang-ko">2026 제4회 혁신융합 창업 아이디어톤</strong>
-                    <strong class="lang-en">2026 4th Innovation Convergence Startup Ideathon</strong>
-                    <span class="lang-ko">장려상 수상 · 강원대학교 데이터보안·활용 혁신융합대학사업단</span>
-                    <span class="lang-en">Encouragement Award · KNU Data Security & Utilization COSS</span>
-                  </div>
-                </div>
-              </div>
-              <div class="project-card__links">
-                <a href="https://github.com/jamessung644/Pillosuffer" target="_blank" class="project-link">
-                  <i class="fa-brands fa-github"></i> GitHub
-                </a>
-                <a href="https://pillosuffer-v1.vercel.app" target="_blank" class="project-link project-link--demo">
-                  <i class="fa-solid fa-up-right-from-square"></i> Live V1
-                </a>
-                <a href="https://pillosuffer-v2.vercel.app" target="_blank" class="project-link project-link--demo">
-                  <i class="fa-solid fa-up-right-from-square"></i> Live V2
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 프로젝트 카드 6: Eyes-Road -->
-          <article class="project-card reveal">
-            <div class="project-card__image">
-              <div class="project-img project-img--safety">
-                <div class="safety-visual">
-                  <i class="fa-solid fa-eye fa-3x"></i>
-                </div>
-              </div>
-            </div>
-            <div class="project-card__content">
-              <div class="project-card__tags">
-                <span class="project-tag project-tag--ai">YOLOv8</span>
-                <span class="project-tag project-tag--ai">PyTorch</span>
-                <span class="project-tag project-tag--web">FastAPI</span>
-                <span class="project-tag project-tag--other">GIS (PAI)</span>
-              </div>
-              <h3 class="project-card__title">
-                <span class="lang-ko">Eyes-Road (눈길)</span>
-                <span class="lang-en">Eyes-Road</span>
-                <span class="project-card__title-sub" style="color: var(--color-accent2);">
-                  <span class="lang-ko">점자블록 정밀 모니터링 & PAI 플랫폼</span>
-                  <span class="lang-en">Tactile Paving Monitoring & PAI Platform</span>
-                </span>
-              </h3>
-              <p class="project-card__desc">
-                <span class="lang-ko">서울시 공공데이터 7종과 CCTV/순찰차 카메라 기반의 YOLOv8 AI Vision 탐지 엔진을 융합하여, 시각장애인을 위한 점자블록 마모 상태
-                  실시간 모니터링 및 보행환경지수(PAI)를 산출하는 스마트 안전 플랫폼입니다.</span>
-                <span class="lang-en">A smart city safety platform that monitors tactile paving degradation in real-time
-                  using YOLOv8 via public CCTV/cameras and integrates 7 types of urban data to evaluate the Pedestrian
-                  Accessibility Index (PAI).</span>
-              </p>
-              <div class="project-card__links">
-                <span class="project-link" style="cursor: default;">
-                  <i class="fa-solid fa-circle-check"></i>
-                  <span class="lang-ko">개발 완료</span>
-                  <span class="lang-en">Completed</span>
-                </span>
-              </div>
-            </div>
-          </article>
-
         </div>
       </div>
     </section>
 
-    <!-- ===== SECTION 5: PHOTO & VIDEO ===== -->
+    <!-- ===== AWARDS ===== -->
+    <section class="awards section" id="awards">
+      <div class="container">
+        <div class="section__header reveal">
+          <h2 class="section__title"><span class="lang-ko">수상</span><span class="lang-en">Awards</span></h2>
+        </div>
+        <ol class="award-list reveal">
+          <li class="award-list__item">
+            <time class="award-list__date" datetime="2026-12">2026.12</time>
+            <strong class="award-list__prize"><span class="lang-ko">우수상</span><span class="lang-en">Excellence</span></strong>
+            <div class="award-list__body">
+              <span class="award-list__contest"><span class="lang-ko">지역문제 기반 프로젝트 공모전</span><span class="lang-en">Regional Problem-Solving Project Contest</span></span>
+              <span class="award-list__project"><span class="lang-ko">약방</span><span class="lang-en">YakBang</span></span>
+            </div>
+          </li>
+          <li class="award-list__item">
+            <time class="award-list__date" datetime="2026-11">2026.11</time>
+            <strong class="award-list__prize"><span class="lang-ko">장려상</span><span class="lang-en">Encouragement</span></strong>
+            <div class="award-list__body">
+              <span class="award-list__contest"><span class="lang-ko">IT대학 졸업작품 경진대회 · 하드웨어</span><span class="lang-en">College of IT Graduation Project Competition, Hardware</span></span>
+              <span class="award-list__project"><span class="lang-ko">VoRA</span><span class="lang-en">VoRA</span></span>
+            </div>
+          </li>
+          <li class="award-list__item">
+            <time class="award-list__date" datetime="2026-09">2026.09</time>
+            <strong class="award-list__prize"><span class="lang-ko">특별상</span><span class="lang-en">Special Award</span></strong>
+            <div class="award-list__body">
+              <span class="award-list__contest"><span class="lang-ko">강원권 AI·SW 페스티벌 · 작품 시연</span><span class="lang-en">Gangwon AI·SW Festival, Project Demo</span></span>
+              <span class="award-list__project"><span class="lang-ko">PilloSuffer</span><span class="lang-en">PilloSuffer</span></span>
+            </div>
+          </li>
+          <li class="award-list__item">
+            <time class="award-list__date" datetime="2026-07">2026.07</time>
+            <strong class="award-list__prize"><span class="lang-ko">장려상</span><span class="lang-en">Encouragement</span></strong>
+            <div class="award-list__body">
+              <span class="award-list__contest"><span class="lang-ko">Teachable Machine 활용 AI 의료시스템 만들기 해커톤</span><span class="lang-en">Teachable Machine Medical AI Hackathon</span></span>
+              <span class="award-list__project"><span class="lang-ko">피부 병변 분류·분할</span><span class="lang-en">Skin lesion classification and segmentation</span></span>
+            </div>
+          </li>
+          <li class="award-list__item">
+            <time class="award-list__date" datetime="2026-07">2026.07</time>
+            <strong class="award-list__prize"><span class="lang-ko">장려상</span><span class="lang-en">Encouragement</span></strong>
+            <div class="award-list__body">
+              <span class="award-list__contest"><span class="lang-ko">제4회 혁신융합 창업 아이디어톤</span><span class="lang-en">4th Innovation Convergence Startup Ideathon</span></span>
+              <span class="award-list__project"><span class="lang-ko">PilloSuffer</span><span class="lang-en">PilloSuffer</span></span>
+            </div>
+          </li>
+          <li class="award-list__item">
+            <time class="award-list__date" datetime="2026-07">2026.07</time>
+            <strong class="award-list__prize"><span class="lang-ko">우수상</span><span class="lang-en">Excellence</span></strong>
+            <div class="award-list__body">
+              <span class="award-list__contest"><span class="lang-ko">X+AI·SW 융합 프로젝트 경진대회</span><span class="lang-en">X+AI·SW Convergence Project Competition</span></span>
+              <span class="award-list__project"><span class="lang-ko">PilloSuffer</span><span class="lang-en">PilloSuffer</span></span>
+            </div>
+          </li>
+          <li class="award-list__item award-list__item--top">
+            <time class="award-list__date" datetime="2024-08">2024.08</time>
+            <strong class="award-list__prize"><span class="lang-ko">최우수상</span><span class="lang-en">Top Excellence</span></strong>
+            <div class="award-list__body">
+              <span class="award-list__contest"><span class="lang-ko">스마트한 지역관광 문제해결 프로젝트 해커톤 · 한국관광공사 사장상</span><span class="lang-en">Smart Regional Tourism Hackathon, Korea Tourism Organization President’s Award</span></span>
+              <span class="award-list__project"><span class="lang-ko">군중밀집 감지 드론</span><span class="lang-en">Crowd density drone</span></span>
+              <a class="award-list__link" href="https://www.newscj.com/news/articleView.html?idxno=3167159" target="_blank" rel="noreferrer"><span class="lang-ko">기사 보기</span><span class="lang-en">Read article</span> <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+          <li class="award-list__item">
+            <time class="award-list__date" datetime="2024-01">2024.01</time>
+            <strong class="award-list__prize"><span class="lang-ko">챌린지상</span><span class="lang-en">Challenge Award</span></strong>
+            <div class="award-list__body">
+              <span class="award-list__contest"><span class="lang-ko">2023 초광역 GPT-AI 활용 창업 경진대회 · 한국마이크로소프트 대표이사 표창</span><span class="lang-en">2023 GPT-AI Startup Competition, commended by the CEO of Microsoft Korea</span></span>
+            </div>
+          </li>
+          <li class="award-list__item award-list__item--top">
+            <time class="award-list__date" datetime="2024-01">2024.01</time>
+            <strong class="award-list__prize"><span class="lang-ko">최우수상</span><span class="lang-en">Top Excellence</span></strong>
+            <div class="award-list__body">
+              <span class="award-list__contest"><span class="lang-ko">2023 ACE+UP 창의 융합 캠프</span><span class="lang-en">2023 ACE+UP Creative Convergence Camp</span></span>
+              <span class="award-list__project"><span class="lang-ko">Pill Good</span><span class="lang-en">Pill Good</span></span>
+            </div>
+          </li>
+          <li class="award-list__item award-list__item--top">
+            <time class="award-list__date" datetime="2023-11">2023.11</time>
+            <strong class="award-list__prize"><span class="lang-ko">최우수상</span><span class="lang-en">Top Excellence</span></strong>
+            <div class="award-list__body">
+              <span class="award-list__contest"><span class="lang-ko">IT대학 졸업작품 및 전공작품 경진대회 · 소프트웨어</span><span class="lang-en">College of IT Graduation and Major Project Competition, Software</span></span>
+              <span class="award-list__project"><span class="lang-ko">군중밀집 감지 드론</span><span class="lang-en">Crowd density drone</span></span>
+            </div>
+          </li>
+          <li class="award-list__item">
+            <time class="award-list__date" datetime="2023-08">2023.08</time>
+            <strong class="award-list__prize"><span class="lang-ko">우수상</span><span class="lang-en">Excellence</span></strong>
+            <div class="award-list__body">
+              <span class="award-list__contest"><span class="lang-ko">강원대학교 지역연계형 창업 글로컬톤</span><span class="lang-en">KNU Regional Startup Glocal-thon</span></span>
+            </div>
+          </li>
+          <li class="award-list__item award-list__item--top">
+            <time class="award-list__date" datetime="2023-06">2023.06</time>
+            <strong class="award-list__prize"><span class="lang-ko">최우수상</span><span class="lang-en">Top Excellence</span></strong>
+            <div class="award-list__body">
+              <span class="award-list__contest"><span class="lang-ko">SW 창업역량 강화 및 창업지원 프로그램 모의 데모데이</span><span class="lang-en">SW Startup Program Mock Demo Day</span></span>
+            </div>
+          </li>
+          <li class="award-list__item">
+            <time class="award-list__date" datetime="2023-03">2023.03</time>
+            <strong class="award-list__prize"><span class="lang-ko">창업중심대학단장상</span><span class="lang-en">Director’s Award</span></strong>
+            <div class="award-list__body">
+              <span class="award-list__contest"><span class="lang-ko">제1회 춘천 창업도시 창업아이디어 발굴 경진대회</span><span class="lang-en">1st Chuncheon Startup City Idea Competition</span></span>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== PHOTO & VIDEO ===== -->
     <section class="photo section" id="photo">
       <div class="container">
         <div class="section__header reveal">
-          <span class="section__tag">Gallery</span>
-          <h2 class="section__title">Field Notes</h2>
-          <p class="section__subtitle">
-            <span class="lang-ko">프로젝트와 일상의 순간들</span>
-            <span class="lang-en">Moments of projects and daily life</span>
-          </p>
+          <h2 class="section__title" id="imageWheelTitle"><span class="lang-ko">사진</span><span class="lang-en">Photos</span></h2>
         </div>
 
         <div class="image-wheel" id="imageWheel" data-fallback-url="gallery.json" data-remote-url="https://suhan-portfolio-gallery.suhan-sung.workers.dev/gallery.json"
-          aria-labelledby="imageWheelTitle">
-          <div class="image-wheel__header">
-            <span class="section__tag">Field Notes · 15 frames</span>
-            <h3 id="imageWheelTitle">
-              <span class="lang-ko">과정도 함께 남깁니다.</span>
-              <span class="lang-en">The process stays in frame.</span>
-            </h3>
-          </div>
+          role="group" aria-labelledby="imageWheelTitle">
           <div class="image-wheel__stage" data-wheel-stage aria-live="off">
-            <p class="image-wheel__fallback"><a href="Img/1.jpg">사진 기록 보기</a></p>
+            <p class="image-wheel__fallback"><a href="Img/1.jpg"><span class="lang-ko">사진 보기</span><span class="lang-en">View photo</span></a></p>
           </div>
-          <div class="image-wheel__filmstrip" aria-label="사진 위치">
-            <div class="image-wheel__thumbnails" data-wheel-thumbnails role="group" aria-label="사진 바로가기"></div>
+          <div class="image-wheel__filmstrip">
+            <div class="image-wheel__thumbnails" data-wheel-thumbnails role="group" aria-label="사진 바로가기" data-en-aria-label="Jump to photo"></div>
             <output class="image-wheel__counter" data-wheel-counter>00 / 00</output>
           </div>
           <p class="image-wheel__status" data-wheel-status aria-live="polite"></p>
         </div>
 
-        <!-- 기존 정적 그리드: 마이그레이션 비교용으로만 유지하고 화면에는 렌더링하지 않음 -->
-        <div class="gallery-grid gallery-grid--legacy" hidden>
-
-          <!-- 이미지 1 (세로) -->
-          <div class="gallery-item gallery-item--portrait reveal" data-src="Img/1.jpg">
-            <img data-src="Img/1.jpg" alt="사진 1" loading="lazy" />
-            <div class="gallery-item__overlay">
-              <i class="fa-solid fa-magnifying-glass-plus"></i>
-            </div>
-          </div>
-
-          <!-- 이미지 2 (세로) -->
-          <div class="gallery-item gallery-item--portrait reveal" data-src="Img/2.jpg">
-            <img data-src="Img/2.jpg" alt="사진 2" loading="lazy" />
-            <div class="gallery-item__overlay">
-              <i class="fa-solid fa-magnifying-glass-plus"></i>
-            </div>
-          </div>
-
-          <!-- 이미지 3 (세로) -->
-          <div class="gallery-item gallery-item--portrait reveal" data-src="Img/3.jpg">
-            <img data-src="Img/3.jpg" alt="사진 3" loading="lazy" />
-            <div class="gallery-item__overlay">
-              <i class="fa-solid fa-magnifying-glass-plus"></i>
-            </div>
-          </div>
-
-          <!-- 이미지 4 (세로) -->
-          <div class="gallery-item gallery-item--portrait reveal" data-src="Img/4.jpg">
-            <img data-src="Img/4.jpg" alt="사진 4" loading="lazy" />
-            <div class="gallery-item__overlay">
-              <i class="fa-solid fa-magnifying-glass-plus"></i>
-            </div>
-          </div>
-
-          <!-- 이미지 5 (세로) -->
-          <div class="gallery-item gallery-item--portrait reveal" data-src="Img/5.jpg">
-            <img data-src="Img/5.jpg" alt="사진 5" loading="lazy" />
-            <div class="gallery-item__overlay">
-              <i class="fa-solid fa-magnifying-glass-plus"></i>
-            </div>
-          </div>
-
-          <!-- 이미지 6 -->
-          <div class="gallery-item reveal" data-src="Img/6.png">
-            <img data-src="Img/6.png" alt="사진 6" loading="lazy" />
-            <div class="gallery-item__overlay">
-              <i class="fa-solid fa-magnifying-glass-plus"></i>
-            </div>
-          </div>
-
-          <!-- 이미지 7 -->
-          <div class="gallery-item reveal" data-src="Img/7.jpeg">
-            <img data-src="Img/7.jpeg" alt="사진 7" loading="lazy" />
-            <div class="gallery-item__overlay">
-              <i class="fa-solid fa-magnifying-glass-plus"></i>
-            </div>
-          </div>
-
-          <!-- 이미지 8 -->
-          <div class="gallery-item reveal" data-src="Img/8.jpeg">
-            <img data-src="Img/8.jpeg" alt="사진 8" loading="lazy" />
-            <div class="gallery-item__overlay">
-              <i class="fa-solid fa-magnifying-glass-plus"></i>
-            </div>
-          </div>
-
-          <!-- 이미지 9 -->
-          <div class="gallery-item reveal" data-src="Img/9.jpeg">
-            <img data-src="Img/9.jpeg" alt="사진 9" loading="lazy" />
-            <div class="gallery-item__overlay">
-              <i class="fa-solid fa-magnifying-glass-plus"></i>
-            </div>
-          </div>
-
-          <!-- 이미지 10 -->
-          <div class="gallery-item reveal" data-src="Img/10.jpeg">
-            <img data-src="Img/10.jpeg" alt="사진 10" loading="lazy" />
-            <div class="gallery-item__overlay">
-              <i class="fa-solid fa-magnifying-glass-plus"></i>
-            </div>
-          </div>
-
-          <!-- 이미지 11 -->
-          <div class="gallery-item reveal" data-src="Img/11.jpg">
-            <img data-src="Img/11.jpg" alt="사진 11" loading="lazy" />
-            <div class="gallery-item__overlay">
-              <i class="fa-solid fa-magnifying-glass-plus"></i>
-            </div>
-          </div>
-
-          <!-- 이미지 12 -->
-          <div class="gallery-item reveal" data-src="Img/12.jpeg">
-            <img data-src="Img/12.jpeg" alt="사진 12" loading="lazy" />
-            <div class="gallery-item__overlay">
-              <i class="fa-solid fa-magnifying-glass-plus"></i>
-            </div>
-          </div>
-
-          <!-- 이미지 13 -->
-          <div class="gallery-item reveal" data-src="Img/13.jpeg">
-            <img data-src="Img/13.jpeg" alt="사진 13" loading="lazy" />
-            <div class="gallery-item__overlay">
-              <i class="fa-solid fa-magnifying-glass-plus"></i>
-            </div>
-          </div>
-
-          <!-- 이미지 14 -->
-          <div class="gallery-item reveal" data-src="Img/14.jpeg">
-            <img data-src="Img/14.jpeg" alt="사진 14" loading="lazy" />
-            <div class="gallery-item__overlay">
-              <i class="fa-solid fa-magnifying-glass-plus"></i>
-            </div>
-          </div>
-
-          <!-- 이미지 15 -->
-          <div class="gallery-item reveal" data-src="Img/15.jpg">
-            <img data-src="Img/15.jpg" alt="사진 15" loading="lazy" />
-            <div class="gallery-item__overlay">
-              <i class="fa-solid fa-magnifying-glass-plus"></i>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- 비디오 쇼케이스 (Apple 탭 전환형) -->
+        <!-- 비디오 쇼케이스 (탭 전환형) -->
         <div class="video-showcase reveal">
-          <!-- 탭 전환 컨트롤러 -->
           <div class="video-showcase__tabs">
-            <button class="showcase-tab active" data-target="desktop">
-              <i class="fa-solid fa-hand-sparkles"></i>
-              <span>Signiture MK1</span>
-            </button>
-            <button class="showcase-tab" data-target="mobile">
-              <i class="fa-solid fa-robot"></i>
-              <span>LeRobot</span>
-            </button>
+            <button type="button" class="showcase-tab active" data-target="desktop">Signature MK1</button>
+            <button type="button" class="showcase-tab" data-target="mobile">LeRobot</button>
           </div>
 
-          <!-- 비디오 콘텐츠 영역 -->
           <div class="video-showcase__content">
-            <!-- 데스크톱 비디오 카드 -->
             <div class="showcase-view showcase-view--desktop active">
-              <div class="video-card__header">
-                <span class="video-card__tag">Physical Computing / AI</span>
-                <h4 class="video-card__title">
-                  <span class="lang-ko">Signature MK1 프로젝트</span>
-                  <span class="lang-en">Signature MK1 project</span>
-                </h4>
-                <a href="https://github.com/jamessung644/Signiture-MK1" target="_blank" class="showcase-github-link">
-                  <i class="fa-brands fa-github"></i> GitHub
-                </a>
-              </div>
-
+              <h3 class="video-card__title"><span class="lang-ko">손동작을 알아보고 움직이는 로봇손</span><span class="lang-en">A robot hand that responds to gestures</span></h3>
               <div class="device-frame device-frame--desktop apple-video-container">
-                <!-- 반사 효과 레이어 -->
-                <div class="device-frame__screen-reflection"></div>
-
-                <!-- 비디오 요소 (컨트롤 숨김, 음소거, 자동재생 대응) -->
                 <video preload="metadata" playsinline muted loop>
                   <source src="video/rock_paper_scissors.mp4" type="video/mp4" />
-                  <span class="lang-ko">브라우저가 비디오 재생을 지원하지 않습니다.</span>
-                  <span class="lang-en">Your browser does not support the video tag.</span>
                 </video>
-
-                <!-- 커스텀 유리모프 컨트롤 오버레이 -->
                 <div class="custom-video-controls">
                   <div class="custom-video-controls__center">
-                    <button class="play-btn" aria-label="재생/일시정지" title="Play/Pause">
-                      <i class="fa-solid fa-play"></i>
-                    </button>
+                    <button type="button" class="play-btn" aria-label="재생/일시정지" data-en-aria-label="Play or pause"><i class="fa-solid fa-play" aria-hidden="true"></i></button>
                   </div>
                   <div class="custom-video-controls__bottom">
-                    <button class="mute-btn" aria-label="음소거 토글" title="Mute/Unmute">
-                      <i class="fa-solid fa-volume-xmark"></i>
-                    </button>
+                    <button type="button" class="mute-btn" aria-label="소리 켜기/끄기" data-en-aria-label="Mute or unmute"><i class="fa-solid fa-volume-xmark" aria-hidden="true"></i></button>
                   </div>
                 </div>
-
-                <!-- 하단 얇은 진행도 바 -->
                 <div class="video-progress-bar"></div>
               </div>
             </div>
 
-            <!-- 모바일 비디오 카드 -->
             <div class="showcase-view showcase-view--mobile">
-              <div class="video-card__header">
-                <span class="video-card__tag">AI / Robotics</span>
-                <h4 class="video-card__title">
-                  <span class="lang-ko">LeRobot 데모</span>
-                  <span class="lang-en">LeRobot Demo</span>
-                </h4>
-                <a href="https://github.com/jamessung644" target="_blank" class="showcase-github-link">
-                  <i class="fa-brands fa-github"></i> GitHub
-                </a>
-              </div>
-
+              <h3 class="video-card__title"><span class="lang-ko">LeRobot 로봇팔 조작 실험</span><span class="lang-en">Robot arm experiment with LeRobot</span></h3>
               <div class="device-frame device-frame--mobile apple-video-container">
-                <!-- 반사 효과 레이어 -->
-                <div class="device-frame__screen-reflection"></div>
-
                 <video preload="metadata" playsinline muted loop>
                   <source src="video/lerobot_demo.mp4" type="video/mp4" />
-                  <span class="lang-ko">브라우저가 비디오 재생을 지원하지 않습니다.</span>
-                  <span class="lang-en">Your browser does not support the video tag.</span>
                 </video>
-
-                <!-- 커스텀 유리모프 컨트롤 오버레이 -->
                 <div class="custom-video-controls">
                   <div class="custom-video-controls__center">
-                    <button class="play-btn" aria-label="재생/일시정지" title="Play/Pause">
-                      <i class="fa-solid fa-play"></i>
-                    </button>
+                    <button type="button" class="play-btn" aria-label="재생/일시정지" data-en-aria-label="Play or pause"><i class="fa-solid fa-play" aria-hidden="true"></i></button>
                   </div>
                   <div class="custom-video-controls__bottom">
-                    <button class="mute-btn" aria-label="음소거 토글" title="Mute/Unmute">
-                      <i class="fa-solid fa-volume-xmark"></i>
-                    </button>
+                    <button type="button" class="mute-btn" aria-label="소리 켜기/끄기" data-en-aria-label="Mute or unmute"><i class="fa-solid fa-volume-xmark" aria-hidden="true"></i></button>
                   </div>
                 </div>
-
-                <!-- 하단 얇은 진행도 바 -->
                 <div class="video-progress-bar"></div>
               </div>
             </div>
           </div>
         </div>
+      </div>
     </section>
 
     <!-- 라이트박스 모달 (전체 화면 이미지 확대) -->
-    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="확대 이미지">
-      <button class="lightbox__close" id="lightboxClose" aria-label="닫기">
-        <i class="fa-solid fa-xmark"></i>
+    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="확대 이미지" data-en-aria-label="Enlarged image">
+      <button type="button" class="lightbox__close" id="lightboxClose" aria-label="닫기" data-en-aria-label="Close">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
       </button>
       <div class="lightbox__backdrop" id="lightboxBackdrop"></div>
       <div class="lightbox__content">
-        <img src="" alt="확대 이미지" id="lightboxImg" />
+        <img src="" alt="" id="lightboxImg" />
       </div>
     </div>
 
-    <!-- ===== SECTION 6: CONTACT ===== -->
+    <!-- ===== CONTACT ===== -->
     <section class="contact section" id="contact">
       <div class="container">
         <div class="section__header reveal">
-          <span class="section__tag">Get In Touch</span>
-          <h2 class="section__title">Contact</h2>
-          <p class="section__subtitle">
-            <span class="lang-ko">함께 멋진 것을 만들어 봐요</span>
-            <span class="lang-en">Let's make something great together</span>
-          </p>
+          <h2 class="section__title"><span class="lang-ko">연락처</span><span class="lang-en">Contact</span></h2>
+          <p class="section__subtitle"><span class="lang-ko">프로젝트, 연구, 협업 이야기 모두 환영합니다.</span><span class="lang-en">Happy to talk about projects, research and collaboration.</span></p>
         </div>
 
         <div class="contact__grid">
-          <!-- 연락처 정보 -->
           <div class="contact__info reveal">
-            <h3>
-              <span class="lang-ko">연락하기</span>
-              <span class="lang-en">Contact Me</span>
-            </h3>
-            <p class="contact__desc">
-              <span class="lang-ko">새로운 프로젝트나 협업, 또는 단순한 인사라도 환영합니다. 언제든지 연락해 주세요!</span>
-              <span class="lang-en">I welcome any inquiries regarding new projects, collaborations, or even just a warm
-                hello. Feel free to contact me anytime!</span>
-            </p>
-
             <div class="contact-items">
               <div class="contact-item">
-                <div class="contact-item__icon">
-                  <i class="fa-solid fa-envelope"></i>
-                </div>
+                <div class="contact-item__icon"><i class="fa-solid fa-envelope" aria-hidden="true"></i></div>
                 <div class="contact-item__text">
-                  <span class="contact-item__label">Email</span>
-                  <a href="mailto:jamessung65@naver.com" class="contact-item__value">
-                    jamessung65@naver.com
-                  </a>
+                  <span class="contact-item__label"><span class="lang-ko">이메일</span><span class="lang-en">Email</span></span>
+                  <a href="mailto:jamessung65@naver.com" class="contact-item__value">jamessung65@naver.com</a>
                 </div>
               </div>
               <div class="contact-item">
-                <div class="contact-item__icon">
-                  <i class="fa-solid fa-graduation-cap"></i>
-                </div>
-                <div class="contact-item__text">
-                  <span class="contact-item__label">School</span>
-                  <span class="contact-item__value">
-                    <span class="lang-ko">강원대학교 AI융합학과</span>
-                    <span class="lang-en">AI Convergence, KNU</span>
-                  </span>
-                </div>
-              </div>
-              <div class="contact-item">
-                <div class="contact-item__icon">
-                  <i class="fa-brands fa-github"></i>
-                </div>
+                <div class="contact-item__icon"><i class="fa-brands fa-github" aria-hidden="true"></i></div>
                 <div class="contact-item__text">
                   <span class="contact-item__label">GitHub</span>
-                  <a href="https://github.com/jamessung644" target="_blank"
-                    class="contact-item__value">github.com/jamessung644</a>
+                  <a href="https://github.com/jamessung644" target="_blank" rel="noreferrer" class="contact-item__value">github.com/jamessung644</a>
                 </div>
               </div>
               <div class="contact-item">
-                <div class="contact-item__icon">
-                  <i class="fa-brands fa-instagram"></i>
-                </div>
+                <div class="contact-item__icon"><i class="fa-brands fa-instagram" aria-hidden="true"></i></div>
                 <div class="contact-item__text">
                   <span class="contact-item__label">Instagram</span>
-                  <a href="https://www.instagram.com/hspgamjt/" target="_blank"
-                    class="contact-item__value">@hspgamjt</a>
+                  <a href="https://www.instagram.com/hspgamjt/" target="_blank" rel="noreferrer" class="contact-item__value">@hspgamjt</a>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- 연락 폼 -->
           <div class="contact__form reveal">
             <form class="form" id="contactForm">
               <div class="form__group">
-                <label for="name" class="form__label">
-                  <span class="lang-ko">이름</span>
-                  <span class="lang-en">Name</span>
-                </label>
-                <input type="text" id="name" name="name" class="form__input" placeholder="홍길동" required />
+                <label for="name" class="form__label"><span class="lang-ko">이름</span><span class="lang-en">Name</span></label>
+                <input type="text" id="name" name="name" class="form__input" placeholder="홍길동" data-en-placeholder="Your name" autocomplete="name" required />
               </div>
               <div class="form__group form__group--textarea">
-                <label for="message" class="form__label">
-                  <span class="lang-ko">메시지</span>
-                  <span class="lang-en">Message</span>
-                </label>
-                <textarea id="message" name="message" class="form__textarea" placeholder="안녕하세요! 협업 제안이 있습니다..."
-                  rows="5" required></textarea>
+                <label for="message" class="form__label"><span class="lang-ko">메시지</span><span class="lang-en">Message</span></label>
+                <textarea id="message" name="message" class="form__textarea" placeholder="안녕하세요! 함께 해보고 싶은 일이 있어요." data-en-placeholder="Hi! I have an idea I'd like to share." rows="5" required></textarea>
               </div>
-              <button type="submit" class="btn btn--primary btn--full" id="contactSubmitBtn">
-                <i class="fa-solid fa-paper-plane"></i>
-                <span class="lang-ko">메시지 보내기</span>
-                <span class="lang-en">Send Message</span>
-              </button>
-              <!-- 전송 성공 메시지 -->
-              <p class="form__success" id="formSuccess" style="display:none;">
-                <i class="fa-solid fa-circle-check"></i>
-                <span class="lang-ko">메시지가 전송되었습니다!</span>
-                <span class="lang-en">Message sent successfully!</span>
-              </p>
+              <button type="submit" class="btn btn--primary btn--full" id="contactSubmitBtn"><span class="lang-ko">메일로 보내기</span><span class="lang-en">Send by email</span></button>
+              <p class="form__success" id="formSuccess" role="status" style="display:none;"></p>
             </form>
           </div>
-
         </div>
       </div>
     </section>
@@ -1291,60 +724,36 @@
   <footer class="footer">
     <div class="container">
       <div class="footer__content">
-        <div class="footer__brand">
-          <span class="nav__logo">
-            <span class="nav__logo-bracket">&lt;</span>SuhanSung
-            <span class="nav__logo-bracket">/&gt;</span>
-          </span>
-          <p>
-            <span class="lang-ko">AI & Web Developer · 강원대학교 AI융합학과</span>
-            <span class="lang-en">AI & Web Developer · AI Convergence, KNU</span>
-          </p>
-        </div>
-
-        <!-- 푸터 네비게이션 -->
-        <nav class="footer__nav">
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#skills">Skills</a>
-          <a href="#projects">Projects</a>
-          <a href="#photo">Photo</a>
-          <a href="#contact">Contact</a>
+        <p class="footer__brand">&copy; 2026 <span class="lang-ko">성수한</span><span class="lang-en">Suhan Sung</span></p>
+        <nav class="footer__nav" aria-label="하단 메뉴" data-en-aria-label="Footer menu">
+          <a href="#home"><span class="lang-ko">홈</span><span class="lang-en">Home</span></a>
+          <a href="#about"><span class="lang-ko">소개</span><span class="lang-en">About</span></a>
+          <a href="#skills"><span class="lang-ko">기술</span><span class="lang-en">Skills</span></a>
+          <a href="#projects"><span class="lang-ko">프로젝트</span><span class="lang-en">Projects</span></a>
+          <a href="#awards"><span class="lang-ko">수상</span><span class="lang-en">Awards</span></a>
+          <a href="#photo"><span class="lang-ko">사진</span><span class="lang-en">Photos</span></a>
+          <a href="#contact"><span class="lang-ko">연락처</span><span class="lang-en">Contact</span></a>
         </nav>
-
-        <!-- 소셜 링크 -->
         <div class="footer__social">
-          <a href="https://github.com/jamessung644" target="_blank" aria-label="GitHub"><i
-              class="fa-brands fa-github"></i></a>
-          <a href="https://www.instagram.com/hspgamjt/" target="_blank" aria-label="Instagram"><i
-              class="fa-brands fa-instagram"></i></a>
-          <a href="mailto:jamessung65@naver.com" aria-label="Email">
-            <i class="fa-solid fa-envelope"></i>
-          </a>
+          <a href="https://github.com/jamessung644" target="_blank" rel="noreferrer" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+          <a href="https://www.instagram.com/hspgamjt/" target="_blank" rel="noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+          <a href="mailto:jamessung65@naver.com" aria-label="이메일" data-en-aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
         </div>
-      </div>
-
-      <div class="footer__bottom">
-        <p>
-          <span class="lang-ko">&copy; 2026 Suhan Sung· 강원대학교 AI융합학과</span>
-          <span class="lang-en">&copy; 2026 Suhan Sung· Dept. of AI Convergence, KNU</span>
-        </p>
-        <p>Made with <i class="fa-solid fa-heart" style="color:var(--accent-red)"></i> &amp; AI</p>
       </div>
     </div>
   </footer>
 
   <!-- 맨 위로 버튼 -->
-  <button class="back-to-top" id="backToTop" aria-label="맨 위로">
-    <i class="fa-solid fa-chevron-up"></i>
+  <button type="button" class="back-to-top" id="backToTop" aria-label="맨 위로" data-en-aria-label="Back to top">
+    <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
   </button>
 
   <!-- 외부 JavaScript 파일 연결 -->
-  <script src="script.js"></script>
-  <script src="project-slider.js"></script>
-  <script src="gallery-wheel.js?v=20260823-wheel-interactions"></script>
+  <script src="script.js?v=20261220"></script>
+  <script src="project-slider.js?v=20261220"></script>
+  <script src="gallery-wheel.js?v=20261220"></script>
   <script src="bloub-gaze.js?v=20260823-1745"></script>
-  <script src="bloub.js?v=20260823-1745"></script>
+  <script src="bloub.js?v=20261220"></script>
 </body>
 
 </html>

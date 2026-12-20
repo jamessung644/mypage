@@ -1,17 +1,5 @@
 /**
  * script.js - Suhan Sung Portfolio
- * 강원대학교 AI융합학과 · 202310671
- *
- * 주요 기능:
- * 1. 모바일 네비게이션 토글
- * 2. 스크롤 시 헤더 스타일 변경
- * 3. 활성 네비게이션 링크 강조
- * 4. 타이핑 애니메이션 (Typewriter Effect)
- * 5. 스크롤 등장 애니메이션 (Intersection Observer)
- * 6. 숫자 카운터 애니메이션
- * 7. 파티클 배경 생성
- * 8. 맨 위로 버튼
- * 9. 폼 제출 핸들링
  */
 
 /* ============================================================
@@ -26,8 +14,6 @@ const typingTextKo = document.getElementById('typingTextKo');
 const typingTextEn = document.getElementById('typingTextEn');
 const btnLangKo = document.getElementById('btnLangKo');
 const btnLangEn = document.getElementById('btnLangEn');
-const nameInput = document.getElementById('name');
-const messageInput = document.getElementById('message');
 const contactForm = document.getElementById('contactForm');
 const formSuccess = document.getElementById('formSuccess');
 
@@ -55,26 +41,38 @@ navLinks.forEach(link => {
 /* ============================================================
    2a. 다국어 설정 (Language Toggle)
    ============================================================ */
+// 화면 글자는 .lang-ko / .lang-en으로, 속성 문구는 data-en-*로 짝을 맞춘다.
+const LOCALIZED_ATTRIBUTES = ['alt', 'aria-label', 'title', 'placeholder'];
+const pageTitle = document.querySelector('title');
+const pageTitles = { ko: pageTitle.textContent, en: pageTitle.dataset.en };
+
+function isEnglish() {
+  return document.body.classList.contains('lang-en-active');
+}
+
 function setLanguage(lang) {
-  if (lang === 'en') {
-    document.body.classList.add('lang-en-active');
-    if (btnLangKo) btnLangKo.classList.remove('active');
-    if (btnLangEn) btnLangEn.classList.add('active');
-    localStorage.setItem('preferred-language', 'en');
-    
-    // Update placeholders
-    if (nameInput) nameInput.placeholder = 'Your Name';
-    if (messageInput) messageInput.placeholder = 'Message content...';
-  } else {
-    document.body.classList.remove('lang-en-active');
-    if (btnLangKo) btnLangKo.classList.add('active');
-    if (btnLangEn) btnLangEn.classList.remove('active');
-    localStorage.setItem('preferred-language', 'ko');
-    
-    // Update placeholders
-    if (nameInput) nameInput.placeholder = '홍길동';
-    if (messageInput) messageInput.placeholder = '안녕하세요! 협업 제안이 있습니다...';
-  }
+  const language = lang === 'en' ? 'en' : 'ko';
+  document.body.classList.toggle('lang-en-active', language === 'en');
+  btnLangKo?.classList.toggle('active', language === 'ko');
+  btnLangEn?.classList.toggle('active', language === 'en');
+  btnLangKo?.setAttribute('aria-pressed', String(language === 'ko'));
+  btnLangEn?.setAttribute('aria-pressed', String(language === 'en'));
+  localStorage.setItem('preferred-language', language);
+
+  document.documentElement.lang = language;
+  document.title = pageTitles[language];
+
+  LOCALIZED_ATTRIBUTES.forEach((attribute) => {
+    document.querySelectorAll(`[data-en-${attribute}]`).forEach((element) => {
+      const koreanKey = `data-ko-${attribute}`;
+      if (!element.hasAttribute(koreanKey)) {
+        element.setAttribute(koreanKey, element.getAttribute(attribute) || '');
+      }
+      element.setAttribute(attribute, element.getAttribute(`data-${language}-${attribute}`));
+    });
+  });
+
+  document.dispatchEvent(new CustomEvent('portfolio:language', { detail: { language } }));
 }
 
 if (btnLangKo) {
@@ -147,57 +145,45 @@ backToTop.addEventListener('click', () => {
 /* ============================================================
    5. 타이핑 애니메이션 (Typewriter Effect)
    ============================================================ */
-const typingStrings = [
-  'AI 🧠',
-  'Physical Computing 🤖',
-  'Computer Vision 👁️',
-  'Vibe Coding 💻',
-  '3D Printing 🖨️'
+const typingTargets = [
+  { element: typingTextKo, strings: ['컴퓨터 비전', '피지컬 AI', '로보틱스', '헬스케어 AI', '3D 프린팅'] },
+  { element: typingTextEn, strings: ['computer vision', 'physical AI', 'robotics', 'health AI', '3D printing'] },
 ];
 
-let stringIndex = 0;   // 현재 문자열 인덱스
-let charIndex = 0;   // 현재 문자 인덱스
-let isDeleting = false;
-
 /**
- * 타이핑 효과를 처리하는 재귀 함수
- * - 타이핑 중: 한 글자씩 추가
- * - 삭제 중:  한 글자씩 제거
+ * 한 언어의 타이핑 효과를 반복한다. 두 언어는 글자 수가 달라 따로 진행한다.
  */
-function typeWriter() {
-  const currentString = typingStrings[stringIndex];
-  const substringText = currentString.substring(0, charIndex + (isDeleting ? -1 : 1));
-
-  if (isDeleting) {
-    charIndex--;
-  } else {
-    charIndex++;
+function startTyping({ element, strings }) {
+  if (!element) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    element.textContent = strings[0];
+    return;
   }
+  let stringIndex = 0;
+  let charIndex = 0;
+  let isDeleting = false;
 
-  // 양쪽 언어용 타이핑 컨테이너 업데이트
-  if (typingTextKo) typingTextKo.textContent = substringText;
-  if (typingTextEn) typingTextEn.textContent = substringText;
+  const step = () => {
+    const current = strings[stringIndex];
+    charIndex += isDeleting ? -1 : 1;
+    element.textContent = current.substring(0, charIndex);
 
-  // 타이핑 속도 설정
-  let typeSpeed = isDeleting ? 60 : 110;
-
-  // 문자열 끝에 도달: 잠시 멈춘 후 삭제 시작
-  if (!isDeleting && charIndex === currentString.length) {
-    typeSpeed = 2000;  // 2초 대기
-    isDeleting = true;
-  }
-  // 삭제 완료: 다음 문자열로 이동
-  else if (isDeleting && charIndex === 0) {
-    isDeleting = false;
-    stringIndex = (stringIndex + 1) % typingStrings.length; // 순환
-    typeSpeed = 400;
-  }
-
-  setTimeout(typeWriter, typeSpeed);
+    let delay = isDeleting ? 60 : 110;
+    if (!isDeleting && charIndex === current.length) {
+      delay = 2000;
+      isDeleting = true;
+    } else if (isDeleting && charIndex === 0) {
+      delay = 400;
+      isDeleting = false;
+      stringIndex = (stringIndex + 1) % strings.length;
+    }
+    setTimeout(step, delay);
+  };
+  step();
 }
 
 // 페이지 로드 후 0.8초 뒤에 타이핑 시작
-setTimeout(typeWriter, 800);
+setTimeout(() => typingTargets.forEach(startTyping), 800);
 
 /* ============================================================
    6. Intersection Observer: 스크롤 등장 애니메이션
@@ -285,49 +271,6 @@ const statsEl = document.querySelector('.about__stats');
 if (statsEl) counterObserver.observe(statsEl);
 
 /* ============================================================
-   8. 파티클 배경 생성
-   ============================================================ */
-
-/**
- * hero 섹션 배경에 무작위 파티클 요소를 생성하는 함수
- */
-function createParticles() {
-  const container = document.getElementById('particles');
-  if (!container) return;
-
-  const particleCount = 40; // 파티클 개수
-
-  for (let i = 0; i < particleCount; i++) {
-    const particle = document.createElement('div');
-    particle.classList.add('particle');
-
-    // 무작위 위치, 크기, 색상, 애니메이션 속성 부여
-    const x = Math.random() * 100;              // vw 기준 x좌표
-    const y = Math.random() * 100;              // vh 기준 y좌표
-    const size = Math.random() * 4 + 1;            // 1~5px
-    const delay = Math.random() * 6;                // 0~6초 딜레이
-    const duration = Math.random() * 4 + 4;            // 4~8초 애니메이션
-    // 파티클 색상: 블루/퍼플/민트 랜덤
-    const colors = ['#4f8ef7', '#a78bfa', '#06d6a0'];
-    const color = colors[Math.floor(Math.random() * colors.length)];
-
-    particle.style.cssText = `
-      left: ${x}%;
-      top: ${y}%;
-      width: ${size}px;
-      height: ${size}px;
-      background: ${color};
-      animation-delay: ${delay}s;
-      animation-duration: ${duration}s;
-    `;
-
-    container.appendChild(particle);
-  }
-}
-
-createParticles();
-
-/* ============================================================
    9. 폼 제출 핸들링
    ============================================================ */
 contactForm.addEventListener('submit', (e) => {
@@ -339,7 +282,7 @@ contactForm.addEventListener('submit', (e) => {
 
   // mailto 링크 빌드
   const email = 'jamessung65@naver.com';
-  const isEn = document.body.classList.contains('lang-en-active');
+  const isEn = isEnglish();
   
   const subject = isEn 
     ? `[Portfolio Contact] Message from ${nameValue}`
@@ -356,8 +299,8 @@ contactForm.addEventListener('submit', (e) => {
   formSuccess.className = 'form__success';
   formSuccess.style.display = 'block';
   formSuccess.innerHTML = isEn
-    ? '<i class="fa-solid fa-circle-check"></i> Mail client opened! Please send the email.'
-    : '<i class="fa-solid fa-circle-check"></i> 메일 창이 열렸습니다! 메일을 전송해 주세요.';
+    ? '<i class="fa-solid fa-circle-check"></i> Your mail app is open. Press send to finish.'
+    : '<i class="fa-solid fa-circle-check"></i> 메일 앱을 열었습니다. 전송을 눌러 주세요.';
   
   contactForm.reset(); // 폼 초기화
 
@@ -409,12 +352,10 @@ const lightboxBackdrop = document.getElementById('lightboxBackdrop');
 let lightboxTrigger = null;
 
 function openLightbox(image, trigger = null) {
-  const normalized = typeof image === 'string'
-    ? { large: image, alt: '확대 이미지', caption: '' }
-    : image;
+  const normalized = typeof image === 'string' ? { large: image } : image;
   lightboxTrigger = trigger;
   lightboxImg.src = normalized.large;
-  lightboxImg.alt = normalized.alt || '확대 이미지';
+  lightboxImg.alt = normalized.alt || (isEnglish() ? 'Enlarged image' : '확대 이미지');
   lightbox.classList.add('open');
   lightbox.setAttribute('aria-hidden', 'false');
   document.dispatchEvent(new CustomEvent('portfolio:lightbox-open'));
@@ -434,13 +375,6 @@ function closeLightbox() {
   // 이미지 src 초기화 (메모리 절약)
   setTimeout(() => { lightboxImg.src = ''; }, 300);
 }
-
-// 갤러리 아이템 클릭 이벤트 등록
-document.querySelectorAll('.gallery-item[data-src]').forEach(item => {
-  item.addEventListener('click', () => {
-    openLightbox(item.getAttribute('data-src'), item);
-  });
-});
 
 window.portfolioLightbox = { open: openLightbox, close: closeLightbox };
 
@@ -598,6 +532,4 @@ showcaseTabs.forEach(tab => {
 window.addEventListener('load', () => {
   // 초기 활성 링크 설정
   updateActiveNav();
-  // 로딩 완료 콘솔 메시지
-  console.log('%c Suhan Sung Portfolio Loaded ✓', 'color: #6366f1; font-size: 14px; font-weight: bold;');
 });

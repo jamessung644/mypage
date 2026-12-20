@@ -45,7 +45,13 @@
     svg.classList.add('bloub__asset');
     svg.setAttribute('data-original-bloub', '');
     svg.setAttribute('data-bloub-gaze', '');
-    svg.setAttribute('aria-label', sourceAsset.getAttribute('alt') || '빨간 Bloub 캐릭터');
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', sourceAsset.getAttribute('alt') || '');
+    // 교체된 뒤에도 언어 전환(setLanguage)이 설명을 바꿀 수 있게 한/영 문구를 넘겨준다.
+    ['ko', 'en'].forEach((language) => {
+      const label = sourceAsset.getAttribute(`data-${language}-alt`);
+      if (label) svg.setAttribute(`data-${language}-aria-label`, label);
+    });
     svg.setAttribute('focusable', 'false');
     svg.removeAttribute('width');
     svg.removeAttribute('height');

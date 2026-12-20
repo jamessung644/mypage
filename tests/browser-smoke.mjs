@@ -73,11 +73,14 @@ const initial = await evaluate(`(() => ({
   projectShowcases: document.querySelectorAll('.project-showcase').length,
   projectArchiveItems: document.querySelectorAll('.project-archive__item').length,
   projectOrder: [...document.querySelectorAll('.project-sequence [data-project-name]')].map((project) => project.dataset.projectName),
-  projectAwards: [...document.querySelectorAll('.project-award-badge')].map((badge) => (badge.closest('[data-project-name]')?.dataset.projectName || '') + ':' + badge.textContent.trim()),
+  projectAwards: [...document.querySelectorAll('.project-award-badge')].map((badge) => (badge.closest('[data-project-name]')?.dataset.projectName || '') + ':' + (badge.querySelector('.lang-ko')?.textContent.trim() || '')),
   projectAwardHeights: [...document.querySelectorAll('.project-award-badge')].map((badge) => badge.getBoundingClientRect().height),
   interestOrder: [...document.querySelectorAll('.interest-tag .lang-ko')].map((label) => label.textContent.trim()),
   interestIcons: [...document.querySelectorAll('.interest-tag > i')].map((icon) => icon.className),
   awardTarget: document.querySelector('.stat-number')?.getAttribute('data-target') || '',
+  projectTarget: document.querySelectorAll('.stat-number')[1]?.getAttribute('data-target') || '',
+  awardRows: document.querySelectorAll('.award-list__item').length,
+  koreanAttributes: JSON.stringify([...document.querySelectorAll('[data-en-alt], [data-en-aria-label], [data-en-title]')].map((element) => [element.alt, element.title, element.getAttribute('aria-label')])),
   drone: (() => {
     const project = document.querySelector('[data-project-name="drone"]');
     const slider = project?.querySelector('[data-project-slider]');
@@ -201,6 +204,31 @@ const bloubUpwardMotion = await evaluate(`(async () => {
   return { mounted: true, pitch: Number(svg.dataset.pitch) };
 })()`);
 
+const english = await evaluate(`(() => {
+  document.getElementById('btnLangEn').click();
+  const korean = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const element = walker.currentNode.parentElement;
+    if (!element.closest('script') && getComputedStyle(element).display !== 'none' && element.checkVisibility() && /[가-힣]/.test(walker.currentNode.textContent)) korean.push(walker.currentNode.textContent.trim());
+  }
+  document.querySelectorAll('[alt], [aria-label], [title], [placeholder]').forEach((element) => {
+    if (element.id === 'btnLangKo') return;
+    ['alt', 'aria-label', 'title', 'placeholder'].forEach((name) => {
+      const value = element.getAttribute(name);
+      if (value && /[가-힣]/.test(value)) korean.push(name + ': ' + value);
+    });
+  });
+  if (/[가-힣]/.test(document.title)) korean.push('title: ' + document.title);
+  return { lang: document.documentElement.lang, korean };
+})()`);
+const korean = await evaluate(`(() => {
+  document.getElementById('btnLangKo').click();
+  return {
+    lang: document.documentElement.lang,
+    attributes: JSON.stringify([...document.querySelectorAll('[data-en-alt], [data-en-aria-label], [data-en-title]')].map((element) => [element.alt, element.title, element.getAttribute('aria-label')])),
+  };
+})()`);
 await screenshot('portfolio-hero-desktop-fixed.png');
 await evaluate(`(() => {
   document.documentElement.style.scrollBehavior = 'auto';
@@ -390,7 +418,6 @@ const mobileBloubGaze = await evaluate(`(async () => {
 const mobile = await evaluate(`(() => ({
   bodyWidth: document.body.scrollWidth,
   viewportWidth: innerWidth,
-  legacyDisplay: getComputedStyle(document.querySelector('.gallery-grid--legacy')).display,
   heroRight: document.querySelector('.hero__title').getBoundingClientRect().right,
 }))()`);
 await screenshot('portfolio-hero-mobile-fixed.png');
@@ -430,18 +457,21 @@ const checks = {
     && JSON.stringify(bloubPointerMotion.rest) !== JSON.stringify(bloubPointerMotion.farRight),
   bloubStaysCenteredOnMobile: mobileBloubGaze.mounted
     && JSON.stringify(mobileBloubGaze.before) === JSON.stringify(mobileBloubGaze.after),
-  fourProjectShowcases: initial.projectShowcases === 4,
-  twoProjectArchiveItems: initial.projectArchiveItems === 2,
-  requestedProjectOrder: JSON.stringify(initial.projectOrder) === JSON.stringify(['drone', 'pillosuffer', 'brave-tylenol', 'code-buddy', 'signature-mk1', 'pill-good']),
-  awardBadgesVisible: JSON.stringify(initial.projectAwards) === JSON.stringify(['drone:대상', 'drone:최우수상', 'pillosuffer:우수상 · 장려상']),
-  awardBadgesAreCompact: initial.projectAwardHeights.length === 3 && Math.max(...initial.projectAwardHeights) <= 36,
+  sixProjectShowcases: initial.projectShowcases === 6,
+  fourProjectArchiveItems: initial.projectArchiveItems === 4,
+  requestedProjectOrder: JSON.stringify(initial.projectOrder) === JSON.stringify(['drone', 'vora', 'pillosuffer', 'yakbang', 'brave-tylenol', 'code-buddy', 'emrdm', 'nooby-gil', 'signature-mk1', 'pill-good']),
+  awardBadgesVisible: JSON.stringify(initial.projectAwards) === JSON.stringify(['drone:최우수상 2회', 'vora:장려상', 'pillosuffer:우수상 · 장려상 · 특별상', 'yakbang:우수상']),
+  awardBadgesAreCompact: initial.projectAwardHeights.length === 4 && Math.max(...initial.projectAwardHeights) <= 36,
   interestsUseRequestedOrder: JSON.stringify(initial.interestOrder) === JSON.stringify(['AI/머신러닝', '컴퓨터 비전', '웹 개발', '로보틱스', '환경 지속가능성']),
   interestsUseBrainAndRobot: initial.interestIcons[0]?.includes('fa-brain') && initial.interestIcons[3]?.includes('fa-robot'),
-  twelveAwardsShown: initial.awardTarget === '12',
+  awardCountMatchesList: initial.awardTarget === '13' && initial.awardRows === 13,
+  projectCountMatchesList: initial.projectTarget === String(initial.projectOrder.length),
+  englishHasNoKorean: english.lang === 'en' && english.korean.length === 0,
+  koreanRestored: korean.lang === 'ko' && korean.attributes === initial.koreanAttributes,
   droneHasVideoFirstGallery: initial.drone.slides === 3 && /youtube\.com\/embed\/WXHzLcVCvhw/.test(initial.drone.mainVideo) && initial.drone.counter === '1 / 3',
   droneUsesRequestedPhotos: JSON.stringify(initial.drone.imageSources) === JSON.stringify(['Img/projects/drone-award-2024.webp', 'Img/projects/drone-graduation-panel.webp']),
   droneGalleryUsesAppleRounding: initial.drone.mediaRadius >= 24,
-  droneAwardsReplaceFirstPlace: initial.projectAwards.includes('drone:대상') && initial.projectAwards.includes('drone:최우수상') && !initial.drone.facts.includes('1st') && !initial.drone.facts.includes('1위'),
+  droneUsesVerifiedPrize: initial.drone.facts.includes('최우수상') && !initial.drone.facts.includes('대상') && !initial.drone.facts.includes('1위'),
   droneSliderAdvances: droneSlider.activeIndex === 1 && droneSlider.counter === '2 / 3',
   dronePhotoExpands: droneLightbox.open && /drone-award-2024\.webp$/.test(droneLightbox.src),
   codeBuddyUsesGithubIconCard: initial.codeBuddy.isShowcase && initial.codeBuddy.iconSrc === 'Img/codebuddy_icon.png' && codeBuddyIconLoaded && initial.codeBuddy.iconWidth >= 96 && initial.codeBuddy.mediaRadius >= 24,
@@ -466,10 +496,9 @@ const checks = {
   wheelClickDoesNotCapturePointer: lightbox.pointerCaptures === 0,
   wheelDragStillRotates: wheelDrag.frame !== beforeWheelDrag && wheelDrag.pointerCaptures >= 1 && wheelDrag.lightboxOpen === false,
   noMobileOverflow: mobile.bodyWidth === mobile.viewportWidth,
-  legacyGridHidden: mobile.legacyDisplay === 'none',
   mobileHeadlineFits: mobile.heroRight <= mobile.viewportWidth + 1,
 };
 
-console.log(JSON.stringify({ checks, details: { initial, bloubPointerMotion, bloubTrackingBlink, bloubUpwardMotion, mobileBloubGaze, droneSlider, droneLightbox, braveTylenolPhotoLoaded, codeBuddyIconLoaded, pillosufferSlider, pillosufferLightbox, pillosufferAccessibleControls, beforeEmptyHover, afterEmptyHover, beforePause, afterPause, wheelPerspective, lightbox, wheelDrag, mobile } }, null, 2));
+console.log(JSON.stringify({ checks, details: { initial, english, korean, bloubPointerMotion, bloubTrackingBlink, bloubUpwardMotion, mobileBloubGaze, droneSlider, droneLightbox, braveTylenolPhotoLoaded, codeBuddyIconLoaded, pillosufferSlider, pillosufferLightbox, pillosufferAccessibleControls, beforeEmptyHover, afterEmptyHover, beforePause, afterPause, wheelPerspective, lightbox, wheelDrag, mobile } }, null, 2));
 socket.close();
 if (Object.values(checks).some((value) => value !== true)) process.exitCode = 1;

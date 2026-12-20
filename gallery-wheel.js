@@ -3,6 +3,45 @@
   if (typeof module === 'object' && module.exports) module.exports = api;
   if (root) root.GalleryWheel = api;
 })(typeof window !== 'undefined' ? window : globalThis, function buildGalleryWheelApi() {
+  // 원격 갤러리의 사진 이름을 화면에 보일 한/영 설명으로 바꾼다. 목록에 없는 새 사진은 원래 이름을 쓴다.
+  const PHOTO_LABELS = {
+    '최우수상 수상 기록': { ko: '모의 데모데이 최우수상', en: 'Top Excellence Award, Mock Demo Day' },
+    '챌린지상 수상 기록': { ko: 'GPT-AI 창업 경진대회 챌린지상', en: 'Challenge Award, GPT-AI Startup Competition' },
+    '프로젝트 시상식 기록': { ko: '춘천 창업아이디어 경진대회 수상', en: 'Award at the Chuncheon Startup Idea Competition' },
+    '교내 창업경진대회 수상 기록': { ko: '창업중심대학단장상 상장', en: 'Director’s Award certificate' },
+    '프로젝트 수상 기록': { ko: '강원대 글로컬톤 우수상', en: 'Excellence Award, KNU Glocal-thon' },
+    'Computer Vision · Density Estimation': { ko: '군중 밀도 분석 화면', en: 'Crowd density analysis' },
+    'Field Note · Between Builds': { ko: '홍등이 켜진 밤거리', en: 'A lantern-lit street at night' },
+    'Project Milestone': { ko: '챌린지상 상장', en: 'Challenge Award certificate' },
+    'Physical AI · Prototype': { ko: '로봇팔 시제품', en: 'Robot arm prototype' },
+    'Lab Note': { ko: '3D 프린터 작업실', en: '3D printing room' },
+    'Microsoft Korea · Milestone': { ko: 'Microsoft에서 받은 챌린지상', en: 'Challenge Award at Microsoft' },
+    'Project Presentation': { ko: '춘천 창업아이디어 경진대회 시상식', en: 'Chuncheon Startup Idea Competition ceremony' },
+    'Major Project · First Prize': { ko: '모의 데모데이 시상', en: 'Mock Demo Day award' },
+    'AI Workshop · 2023': { ko: '인공지능위크 2023 명찰', en: 'AI Week 2023 badge' },
+    'Research Note · Computer Vision': { ko: '프레임 선택 모델 구조도', en: 'Frame selection model diagram' },
+    Presentation: { ko: '프로젝트 시연', en: 'Project demo' },
+    'Pitch 1': { ko: '해커톤 발표', en: 'Hackathon pitch' },
+    'Pitch 2': { ko: '강원대학교 발표', en: 'Pitch at Kangwon National University' },
+    'Pitch 3': { ko: '팀 발표', en: 'Team pitch' },
+    'Lunit Hackathon': { ko: '루닛 해커톤 작업 자리', en: 'Our desk at the Lunit hackathon' },
+    LeRobot: { ko: 'LeRobot 로봇팔 실험', en: 'LeRobot arm experiment' },
+    Lunit: { ko: '루닛 방문', en: 'Visiting Lunit' },
+  };
+
+  const LOCAL_PHOTOS = [
+    'Img/1.jpg', 'Img/2.jpg', 'Img/3.jpg', 'Img/4.jpg', 'Img/5.jpg',
+    'Img/6.png', 'Img/7.jpeg', 'Img/8.jpeg', 'Img/9.jpeg', 'Img/10.jpeg',
+    'Img/11.jpg', 'Img/12.jpeg', 'Img/13.jpeg', 'Img/14.jpeg', 'Img/15.jpg',
+  ];
+
+  function describePhoto(image, language) {
+    const name = image.caption || image.alt;
+    const label = PHOTO_LABELS[name];
+    if (label) return label[language === 'en' ? 'en' : 'ko'];
+    return language === 'en' ? name.replace(/^사진 기록 (\d+)$/, 'Photo $1') : name;
+  }
+
   function normalizeManifest(payload) {
     const list = payload && Array.isArray(payload.images) ? payload.images : [];
     return list
@@ -154,17 +193,7 @@
 
     const remoteUrl = options.remoteUrl ?? rootElement.dataset.remoteUrl ?? '';
     const fallbackUrl = options.fallbackUrl ?? rootElement.dataset.fallbackUrl ?? 'gallery.json';
-    const localFallback = normalizeLocalFallback(
-      Array.from(document.querySelectorAll('.gallery-grid--legacy .gallery-item[data-src]'), (item) => {
-        const image = item.querySelector('img');
-        return {
-          large: item.getAttribute('data-src'),
-          alt: image?.alt || '',
-          width: Number(image?.getAttribute('width')) || 800,
-          height: Number(image?.getAttribute('height')) || 600,
-        };
-      })
-    );
+    const localFallback = normalizeLocalFallback(LOCAL_PHOTOS.map((large) => ({ large })));
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const pauses = new Set();
     let images = [];
@@ -295,11 +324,31 @@
       animationFrame = requestAnimationFrame(tick);
     };
 
+    const currentLanguage = () => (document.documentElement.lang === 'en' ? 'en' : 'ko');
+
     const openImage = (image, trigger) => {
       if (window.portfolioLightbox && typeof window.portfolioLightbox.open === 'function') {
-        window.portfolioLightbox.open(image, trigger);
+        window.portfolioLightbox.open({ ...image, alt: describePhoto(image, currentLanguage()) }, trigger);
       }
     };
+
+    let loadFailed = false;
+    const updateLabels = () => {
+      const english = currentLanguage() === 'en';
+      items.forEach((item, index) => {
+        const label = describePhoto(images[index], currentLanguage());
+        item.setAttribute('aria-label', english ? `Enlarge: ${label}` : `크게 보기: ${label}`);
+        item.querySelector('span').textContent = label;
+      });
+      thumbnails.forEach((thumbnail, index) => {
+        thumbnail.setAttribute('aria-label', english ? `Go to photo ${index + 1}` : `${index + 1}번째 사진으로 이동`);
+      });
+      if (status) {
+        const message = english ? 'Photos could not be loaded. Please try again later.' : '사진을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.';
+        status.textContent = loadFailed ? message : '';
+      }
+    };
+    document.addEventListener('portfolio:language', updateLabels);
 
     const renderItems = () => {
       stage.innerHTML = '';
@@ -308,7 +357,6 @@
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'image-wheel__item';
-        button.setAttribute('aria-label', `확대: ${image.alt}`);
         button.dataset.imageIndex = String(index);
 
         const img = document.createElement('img');
@@ -319,9 +367,7 @@
         img.loading = index < 5 ? 'eager' : 'lazy';
         img.decoding = 'async';
 
-        const caption = document.createElement('span');
-        caption.textContent = image.caption || image.alt;
-        button.append(img, caption);
+        button.append(img, document.createElement('span'));
         button.addEventListener('click', () => {
           if (!suppressClick) openImage(image, button);
           suppressClick = false;
@@ -338,7 +384,6 @@
           const thumbnail = document.createElement('button');
           thumbnail.type = 'button';
           thumbnail.className = 'image-wheel__thumbnail';
-          thumbnail.setAttribute('aria-label', `${index + 1}번째 사진으로 이동`);
 
           const thumbnailImage = document.createElement('img');
           thumbnailImage.src = image.thumb;
@@ -353,6 +398,7 @@
         thumbnails = Array.from(thumbnailsRoot.querySelectorAll('.image-wheel__thumbnail'));
       }
 
+      updateLabels();
       render();
       updateFilmstrip(activeIndex);
     };
@@ -450,7 +496,6 @@
       .then((loadedImages) => {
         images = loadedImages;
         renderItems();
-        if (status) status.textContent = `${images.length}개의 기록 · 사진 위에 커서를 올리면 멈추고, 클릭하면 원본을 엽니다.`;
         rootElement.classList.add('is-ready');
         rootElement.dispatchEvent(new CustomEvent('gallerywheel:ready', { detail: { count: images.length } }));
         animationFrame = requestAnimationFrame(tick);
@@ -464,7 +509,8 @@
       })
       .catch((error) => {
         console.error('Gallery failed to load.', error);
-        if (status) status.textContent = '사진을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.';
+        loadFailed = true;
+        updateLabels();
         return null;
       });
   }
